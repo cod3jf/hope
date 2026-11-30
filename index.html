@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esperanza 28 OS</title>
+<style>
+/* =========================================================
+   ESPERANZA 28 OS — tema clásico vintage
+   ========================================================= */
+:root{
+  --font: Georgia, "Times New Roman", serif;
+  --fs: 15px;
+  --paper:#f3e7c9; --paper2:#e9d8b0; --paper3:#dcc594;
+  --ink:#3b2a1a; --ink2:#6b5235;
+  --wine:#7b2d26; --wine2:#5a1f1a;
+  --olive:#5b6b3a; --mustard:#c99a2e; --teal:#3f5f63; --rust:#a4501f; --plum:#6a4a6b;
+  --hi:#fffaf0; --sh:#8c7250; --dk:#4a3826;
+  --title1:#7b2d26; --title2:#a4501f;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;font-family:var(--font);font-size:var(--fs);color:var(--ink);background:#2b1f14}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.hidden{display:none!important}
+
+/* ---------- relieve clásico ---------- */
+.bevel{background:var(--paper2);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px 0 var(--sh),inset 1px 1px 0 #fff4dc}
+.sunken{background:#fffaf0;border:2px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh);box-shadow:inset 1px 1px 0 var(--dk)}
+.btn{background:var(--paper2);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);padding:4px 12px;cursor:pointer;box-shadow:inset -1px -1px 0 var(--sh);border-radius:2px;min-height:30px;line-height:1.1}
+.btn:hover{background:var(--paper)}
+.btn:active,.btn.on{border-color:var(--dk) var(--hi) var(--hi) var(--dk);box-shadow:inset 1px 1px 0 var(--sh);background:var(--paper3)}
+.btn.prim{background:var(--wine);color:#fff4dc}
+.btn.prim:hover{background:#8f3a31}
+.btn.ok{background:var(--olive);color:#fff4dc}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.sm{padding:2px 7px;min-height:26px;font-size:.9em}
+input[type=text],input[type=password],input[type=number],select,textarea{background:#fffaf0;border:2px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh);padding:4px 6px;border-radius:0}
+h1,h2,h3{font-weight:normal;margin:.2em 0 .4em}
+a{color:var(--wine)}
+
+/* ---------- arranque e inicio de sesión ---------- */
+#boot,#login{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:9000}
+#boot{background:#1c140c;color:#e9d8b0;gap:18px}
+#boot .logo{font-size:44px;letter-spacing:4px}
+#boot .bar{width:280px;height:18px;border:2px solid #8c7250;padding:2px}
+#boot .bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--mustard) 0 14px,transparent 14px 18px);transition:width 1.4s steps(14)}
+#login{background:radial-gradient(circle at 50% 35%,#a4501f 0,#7b2d26 35%,#3a1612 80%)}
+#login::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 2px,transparent 2px 4px);pointer-events:none}
+.loginCard{width:min(380px,92vw);position:relative}
+.loginCard .tb{background:linear-gradient(90deg,var(--title1),var(--title2));color:#fff4dc;padding:6px 10px;display:flex;justify-content:space-between;align-items:center}
+.loginCard .bd{padding:20px;display:flex;flex-direction:column;gap:12px}
+.avatar{width:84px;height:84px;border-radius:50%;margin:0 auto;display:grid;place-items:center;font-size:44px;background:radial-gradient(circle at 35% 30%,#fff4dc,var(--mustard));border:3px solid var(--wine)}
+.loginCard label{display:flex;flex-direction:column;gap:4px;font-size:.92em}
+.loginCard .err{color:#a01c12;min-height:1.2em;text-align:center;font-size:.9em}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+#loginClock{position:absolute;bottom:24px;color:#fff4dc;font-size:40px;text-shadow:2px 2px 0 #3a1612;text-align:center}
+#loginClock small{display:block;font-size:16px}
+
+/* ---------- escritorio ---------- */
+#desktop{position:fixed;inset:0 0 44px 0;overflow:hidden}
+#wall{position:absolute;inset:0;background-size:cover;background-position:center}
+#icons{position:absolute;top:10px;left:10px;bottom:10px;display:flex;flex-direction:column;flex-wrap:wrap;gap:4px;align-content:flex-start}
+.dicon{width:92px;padding:6px 2px;text-align:center;color:#fff8e6;cursor:pointer;border:1px dotted transparent;user-select:none;text-shadow:1px 1px 0 #000,0 0 4px #000}
+.dicon .ic{font-size:34px;display:block;filter:sepia(.25) drop-shadow(1px 2px 0 rgba(0,0,0,.4))}
+.dicon span{font-size:.82em;line-height:1.15;display:block;margin-top:2px}
+.dicon.sel{background:rgba(123,45,38,.55);border-color:#fff4dc}
+#widget{position:absolute;right:14px;top:14px;width:290px;padding:0;font-size:.92em}
+#widget .tb{background:linear-gradient(90deg,var(--olive),#7d8a4c);color:#fff4dc;padding:4px 8px;font-size:.9em}
+#widget .bd{padding:10px}
+#widget .big{font-size:1.15em;color:var(--wine);margin:2px 0 6px}
+.lvlRing{display:flex;align-items:center;gap:10px;margin-top:8px;border-top:1px dashed var(--sh);padding-top:8px}
+.xpbar{height:14px;background:#fffaf0;border:2px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh);position:relative;flex:1}
+.xpbar i{position:absolute;left:0;top:0;bottom:0;background:repeating-linear-gradient(90deg,var(--mustard) 0 8px,#b68620 8px 10px);transition:width .6s}
+
+/* ---------- barra de tareas ---------- */
+#taskbar{position:fixed;left:0;right:0;bottom:0;height:44px;display:flex;align-items:center;gap:4px;padding:3px 4px;z-index:5000;border-top:2px solid var(--hi)}
+#startBtn{font-weight:bold;display:flex;align-items:center;gap:6px;height:36px}
+#startBtn .sun{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#ffd77a 30%,var(--rust) 75%);box-shadow:0 0 0 2px var(--wine)}
+#tasks{flex:1;display:flex;gap:4px;overflow-x:auto;min-width:0}
+#tasks .btn{max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:34px;text-align:left}
+#tray{display:flex;align-items:center;gap:6px;padding:0 8px;height:36px}
+#tray .lv{display:flex;align-items:center;gap:5px;cursor:pointer}
+#tray .lv b{background:var(--wine);color:#fff4dc;padding:1px 6px;border-radius:8px;font-size:.8em}
+#tray .xpbar{width:70px;height:12px}
+#clock{min-width:56px;text-align:center;font-size:.9em}
+.trayBtn{cursor:pointer;background:none;border:none;font-size:16px;padding:2px}
+
+/* ---------- menú inicio ---------- */
+#startMenu{position:fixed;left:4px;bottom:46px;width:min(420px,96vw);z-index:6000;display:flex}
+#startMenu .side{width:34px;background:linear-gradient(0deg,var(--wine2),var(--rust));color:#fff4dc;writing-mode:vertical-rl;transform:rotate(180deg);font-size:20px;letter-spacing:3px;padding:10px 4px;text-align:right}
+#startMenu .main{flex:1;display:flex;flex-direction:column;max-height:76vh}
+#startMenu .user{display:flex;gap:10px;align-items:center;padding:10px;border-bottom:2px groove var(--paper3)}
+#startMenu .user .avatar{width:48px;height:48px;font-size:26px;margin:0;border-width:2px}
+#startMenu .list{overflow:auto;padding:4px}
+#startMenu .item{display:flex;align-items:center;gap:10px;padding:6px 8px;cursor:pointer}
+#startMenu .item:hover{background:var(--wine);color:#fff4dc}
+#startMenu .item .ic{font-size:22px;width:28px;text-align:center}
+#startMenu .sect{font-size:.78em;text-transform:uppercase;letter-spacing:1px;color:var(--ink2);padding:6px 8px 2px}
+#startMenu .foot{display:flex;gap:6px;padding:8px;border-top:2px groove var(--paper3)}
+
+/* ---------- ventanas ---------- */
+.win{position:absolute;display:flex;flex-direction:column;min-width:260px;min-height:160px;padding:2px}
+.win .tbar{height:30px;flex:0 0 30px;display:flex;align-items:center;gap:6px;padding:0 4px 0 8px;color:#fff4dc;background:linear-gradient(90deg,#8d8272,#b6aa94);cursor:move;user-select:none;touch-action:none}
+.win.active .tbar{background:linear-gradient(90deg,var(--title1),var(--title2))}
+.win .tbar .tt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:bold;font-size:.95em}
+.win .tbar .wb{width:24px;height:22px;padding:0;min-height:0;display:grid;place-items:center;font-size:12px;font-family:Verdana,sans-serif;font-weight:bold;color:var(--ink)}
+.win .wbody{flex:1;overflow:auto;position:relative;background:var(--paper);margin-top:2px}
+.win .grip{position:absolute;right:0;bottom:0;width:16px;height:16px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 50%,var(--sh) 50% 60%,transparent 60% 70%,var(--sh) 70% 80%,transparent 80%);touch-action:none}
+.win.max{left:0!important;top:0!important;width:100%!important;height:100%!important}
+.win.min{display:none}
+.win.opening{animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.toolbar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:5px;background:var(--paper2);border-bottom:2px groove var(--paper3);position:sticky;top:0;z-index:3}
+.toolbar .sep{width:2px;align-self:stretch;border-left:1px solid var(--sh);border-right:1px solid var(--hi);margin:0 3px}
+.status{padding:3px 8px;font-size:.85em;background:var(--paper2);border-top:2px groove var(--paper3)}
+.pad{padding:14px}
+.tabs{display:flex;gap:2px;padding:6px 6px 0;background:var(--paper2)}
+.tabs .btn{border-bottom:none;border-radius:4px 4px 0 0}
+.tabs .btn.on{background:var(--paper);box-shadow:none;border-color:var(--hi) var(--dk) transparent var(--hi)}
+.card{padding:10px;margin:6px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+
+/* ---------- notificaciones ---------- */
+#toasts{position:fixed;right:10px;bottom:52px;display:flex;flex-direction:column;gap:8px;z-index:8000;align-items:flex-end;pointer-events:none}
+.toast{pointer-events:auto;min-width:240px;max-width:330px;display:flex;gap:10px;padding:10px;align-items:center;animation:slideIn .3s}
+.toast .ic{font-size:30px}
+.toast b{color:var(--wine)}
+@keyframes slideIn{from{transform:translateX(120%)}to{transform:none}}
+.xpFloat{position:fixed;z-index:8500;color:var(--mustard);font-weight:bold;font-size:22px;text-shadow:1px 1px 0 #3b2a1a;pointer-events:none;animation:floatUp 1.3s forwards}
+@keyframes floatUp{to{transform:translateY(-70px);opacity:0}}
+#modal{position:fixed;inset:0;background:rgba(30,18,10,.55);z-index:8800;display:flex;align-items:center;justify-content:center}
+#modal .box{width:min(460px,94vw);text-align:center}
+#modal .box .bd{padding:18px}
+#modal .seal{font-size:64px;animation:spinIn .7s}
+@keyframes spinIn{from{transform:rotate(-180deg) scale(0)}to{transform:none}}
+.confetti{position:fixed;top:-20px;width:10px;height:14px;z-index:8900;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+#ctx{position:fixed;z-index:7000;min-width:200px;padding:3px}
+#ctx div{padding:6px 12px;cursor:pointer}
+#ctx div:hover{background:var(--wine);color:#fff4dc}
+
+/* ---------- app: creencias ---------- */
+.bel{display:flex;height:100%}
+.bel .lst{width:250px;flex:0 0 250px;overflow:auto;border-right:2px groove var(--paper3);background:var(--paper2)}
+.bel .lst .cat{font-size:.78em;text-transform:uppercase;letter-spacing:1px;padding:8px 8px 2px;color:#fff4dc}
+.bel .lst .it{padding:5px 8px;cursor:pointer;display:flex;gap:6px;align-items:center;font-size:.9em;border-bottom:1px dotted var(--sh)}
+.bel .lst .it:hover,.bel .lst .it.on{background:var(--paper)}
+.bel .lst .it .chk{margin-left:auto;color:var(--olive)}
+.bel .det{flex:1;overflow:auto;padding:16px 20px}
+.path{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:12px}
+.path i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px;background:var(--paper3);border:1px solid var(--sh);cursor:pointer}
+.path i.done{background:var(--olive);color:#fff4dc}
+.path i.cur{outline:2px solid var(--wine)}
+.bnum{font-size:56px;color:var(--wine);float:left;line-height:.9;margin-right:14px;font-family:Georgia,serif}
+.bcat{display:inline-block;color:#fff4dc;padding:2px 8px;font-size:.8em;border-radius:2px}
+.refs{font-size:.88em;color:var(--ink2);background:#fffaf0;padding:8px;border-left:4px solid var(--mustard)}
+.drop{font-size:1.06em;line-height:1.6}
+.drop::first-letter{font-size:2.4em;float:left;line-height:.9;padding-right:4px;color:var(--wine)}
+.qopt{display:block;width:100%;text-align:left;margin:4px 0}
+.qopt.good{background:#a9c27a!important}
+.qopt.bad{background:#d99a8a!important}
+
+/* ---------- app: procesador ---------- */
+.wpWrap{background:#b9a57f;padding:20px;min-height:calc(100% - 80px)}
+.wpPage{background:#fffdf6;max-width:780px;min-height:900px;margin:0 auto;padding:60px 70px;box-shadow:3px 3px 0 #6b5235;outline:none;line-height:1.5;color:#2b1f14}
+.wpPage table{border-collapse:collapse}.wpPage td{border:1px solid #8c7250;padding:4px 8px;min-width:60px}
+
+/* ---------- app: hoja de cálculo ---------- */
+.ss{border-collapse:collapse;font-size:.9em;font-family:Verdana,sans-serif}
+.ss th{background:var(--paper2);border:1px solid var(--sh);min-width:34px;font-weight:normal;position:sticky;top:0;z-index:1}
+.ss th.rh{position:sticky;left:0;z-index:2}
+.ss td{border:1px solid #cdb88f;padding:0;background:#fffdf6}
+.ss td input{border:none;width:96px;padding:3px 4px;background:transparent;font-family:Verdana,sans-serif;font-size:1em}
+.ss td input:focus{outline:2px solid var(--wine);background:#fff}
+.ss td.num input{text-align:right}
+
+/* ---------- app: presentaciones ---------- */
+.pres{display:flex;height:calc(100% - 44px)}
+.pres .thumbs{width:170px;flex:0 0 170px;overflow:auto;background:var(--paper2);border-right:2px groove var(--paper3);padding:6px}
+.pres .th{aspect-ratio:16/9;margin-bottom:8px;font-size:7px;padding:6px;overflow:hidden;cursor:pointer;border:2px solid transparent;position:relative}
+.pres .th.on{border-color:var(--wine)}
+.pres .th span{position:absolute;left:2px;bottom:1px;font-size:10px;opacity:.7}
+.pres .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:16px;background:#9c8a68;overflow:auto}
+.slide{aspect-ratio:16/9;width:100%;max-width:820px;padding:5% 7%;display:flex;flex-direction:column;box-shadow:4px 4px 0 #3b2a1a;position:relative;overflow:hidden}
+.slide .st{font-size:2.2em;outline:none;margin-bottom:.4em;border-bottom:2px solid currentColor;padding-bottom:.2em}
+.slide .sb{font-size:1.15em;outline:none;flex:1;white-space:pre-wrap;line-height:1.45}
+.slide .sic{position:absolute;right:5%;bottom:5%;font-size:3em;opacity:.85}
+.th-perg{background:linear-gradient(135deg,#f6ecd2,#e6d3a6);color:#3b2a1a}
+.th-vino{background:linear-gradient(135deg,#7b2d26,#3a1612);color:#f3e7c9}
+.th-oliva{background:linear-gradient(135deg,#5b6b3a,#2f3a1d);color:#f3e7c9}
+.th-noche{background:radial-gradient(circle at 80% 20%,#3f5f63,#1b2a33);color:#f3e7c9}
+.th-atard{background:linear-gradient(180deg,#e8b04a,#a4501f 60%,#5a1f1a);color:#fff8e6}
+#presenter{position:fixed;inset:0;z-index:9500;background:#000;display:flex;align-items:center;justify-content:center}
+#presenter .slide{max-width:none;width:min(100vw,177.7vh);box-shadow:none;font-size:2vw}
+#presenter .hint{position:absolute;bottom:8px;color:#aaa;font-size:12px}
+
+/* ---------- app: dibujo ---------- */
+.paint{display:flex;height:calc(100% - 0px)}
+.paint .tools{width:64px;flex:0 0 64px;background:var(--paper2);padding:4px;display:flex;flex-direction:column;gap:3px;overflow:auto;border-right:2px groove var(--paper3)}
+.paint .tools .btn{padding:2px;font-size:18px;min-height:34px}
+.paint .canvasWrap{flex:1;overflow:auto;background:#8c7a5a;padding:12px}
+.paint canvas{background:#fff;box-shadow:3px 3px 0 #3b2a1a;touch-action:none;cursor:crosshair;display:block}
+.pal{display:flex;flex-wrap:wrap;gap:3px;align-items:center}
+.pal i{width:22px;height:22px;border:2px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh);cursor:pointer}
+.pal i.on{outline:2px solid var(--ink)}
+
+/* ---------- juegos ---------- */
+.mem{display:grid;gap:10px;justify-content:center;padding:14px}
+.mcard{width:110px;height:120px;perspective:600px;cursor:pointer}
+.mcard .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.mcard.flip .in,.mcard.ok .in{transform:rotateY(180deg)}
+.mcard .f,.mcard .b{position:absolute;inset:0;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:6px;font-size:.82em;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi)}
+.mcard .f{background:repeating-linear-gradient(45deg,var(--wine) 0 8px,#8f3a31 8px 16px);color:#fff4dc;font-size:34px}
+.mcard .b{background:#fffaf0;transform:rotateY(180deg)}
+.mcard .b .e{font-size:34px}
+.mcard.ok .b{background:#dfe7c2}
+.hang{display:flex;gap:16px;flex-wrap:wrap;padding:14px;justify-content:center}
+.hword{font-size:30px;letter-spacing:6px;font-family:"Courier New",monospace;text-align:center;margin:10px 0;word-break:break-word}
+.kb{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:560px}
+.kb .btn{width:40px;padding:4px 0}
+.mill{background:radial-gradient(circle at 50% 0,#3f3460,#1b1630 70%);color:#f3e7c9;min-height:100%;display:flex;flex-wrap:wrap}
+.mill .main{flex:1;min-width:300px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.mill .ladder{width:200px;padding:10px;background:rgba(0,0,0,.3);font-family:Verdana,sans-serif;font-size:.85em}
+.mill .ladder div{padding:2px 8px;display:flex;justify-content:space-between}
+.mill .ladder div.safe{color:#fff}
+.mill .ladder div.cur{background:var(--mustard);color:#1b1630;font-weight:bold}
+.mill .ladder div.pass{color:#a9c27a}
+.mill .q{background:linear-gradient(180deg,#2b2350,#151129);border:2px solid var(--mustard);padding:16px;border-radius:30px;text-align:center;font-size:1.15em}
+.mill .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mill .opt{background:linear-gradient(180deg,#2b2350,#151129);border:2px solid var(--mustard);color:#f3e7c9;padding:12px 18px;border-radius:24px;text-align:left;cursor:pointer;min-height:48px}
+.mill .opt:hover{background:#4a3d80}
+.mill .opt.sel{background:var(--mustard);color:#1b1630}
+.mill .opt.good{background:#5b8a3a;color:#fff}
+.mill .opt.bad{background:#a0302a;color:#fff}
+.mill .opt.gone{visibility:hidden}
+.mill .life{display:flex;gap:8px;justify-content:center}
+.mill .life .btn{border-radius:50%;width:58px;height:40px;background:#2b2350;color:#f3e7c9;border-color:var(--mustard)}
+.mill .help{background:rgba(0,0,0,.35);padding:10px;border-radius:8px;min-height:40px;text-align:center}
+.poll{display:flex;gap:14px;justify-content:center;align-items:flex-end;height:110px}
+.poll div{width:34px;background:var(--mustard);position:relative;text-align:center}
+.poll div span{position:absolute;bottom:-18px;left:0;right:0}
+.poll div em{position:absolute;top:-18px;left:-6px;right:-6px;font-style:normal;font-size:.8em}
+
+/* ---------- logros ---------- */
+.ach{display:flex;gap:10px;align-items:center;padding:10px}
+.ach .ic{font-size:34px;width:46px;text-align:center}
+.ach.lock{opacity:.55;filter:grayscale(1)}
+.ach small{color:var(--ink2)}
+.wallOpt{height:80px;cursor:pointer;border:3px solid transparent;position:relative}
+.wallOpt.on{border-color:var(--wine)}
+.wallOpt span{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:.75em;padding:2px 4px}
+
+@media (max-width:700px){
+  .bel .lst{width:150px;flex-basis:150px}
+  #widget{display:none}
+  .dicon{width:76px}.dicon .ic{font-size:28px}
+  .mcard{width:78px;height:92px}
+  .pres .thumbs{width:90px;flex-basis:90px}
+  .mill .ladder{width:100%;display:flex;flex-wrap:wrap;gap:2px}
+  .mill .opts{grid-template-columns:1fr}
+  #tray .xpbar{display:none}
+}
+@media print{body *{visibility:hidden}.printArea,.printArea *{visibility:visible}.printArea{position:fixed;left:0;top:0;padding:0!important;box-shadow:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Arranque -->
+<div id="boot"><div class="logo">☀ ESPERANZA 28</div><div class="bar"><i></i></div><div id="bootTxt" style="font-family:'Courier New',monospace;font-size:13px">...</div></div>
+
+<!-- Inicio de sesión -->
+<div id="login" class="hidden">
+  <div class="loginCard bevel" id="loginCard">
+    <div class="tb"><span>☀ <span data-i="loginTitle"></span></span>
+      <span><button class="btn sm" id="lgEs">ES</button> <button class="btn sm" id="lgEn">EN</button></span></div>
+    <div class="bd">
+      <div class="avatar">🧒</div>
+      <div style="text-align:center"><b data-i="welcomeBack"></b></div>
+      <label><span data-i="user"></span><input type="text" id="lgUser" autocomplete="username" autocapitalize="none"></label>
+      <label><span data-i="pass"></span><input type="password" id="lgPass" autocomplete="current-password"></label>
+      <div class="err" id="lgErr"></div>
+      <button class="btn prim" id="lgGo" data-i="enter"></button>
+    </div>
+  </div>
+  <div id="loginClock"></div>
+</div>
+
+<!-- Escritorio -->
+<div id="desktop" class="hidden">
+  <div id="wall"></div>
+  <div id="icons"></div>
+  <div id="widget" class="bevel"></div>
+  <div id="winLayer"></div>
+</div>
+<div id="taskbar" class="bevel hidden">
+  <button class="btn" id="startBtn"><span class="sun"></span><span data-i="start"></span></button>
+  <div id="tasks"></div>
+  <div id="tray" class="sunken" style="background:var(--paper2)">
+    <span class="lv" id="trayLv" title="XP"><b id="trayLvN">1</b><span class="xpbar"><i id="trayXp"></i></span></span>
+    <button class="trayBtn" id="trayLang" title="ES/EN">🌐</button>
+    <button class="trayBtn" id="traySnd">🔊</button>
+    <span id="clock"></span>
+  </div>
+</div>
+<div id="startMenu" class="bevel hidden"></div>
+<div id="ctx" class="bevel hidden"></div>
+<div id="toasts"></div>
+<div id="modal" class="hidden"></div>
+
+<script>
+/* =====================================================================
+   DATOS: 28 Creencias Fundamentales
+   Fuente: https://www.adventist.org/beliefs/ (Iglesia Adventista del
+   Séptimo Día). Títulos y referencias bíblicas oficiales; los resúmenes
+   son paráfrasis breves para fines educativos.
+   ===================================================================== */
+const CATS = {
+  god:    {es:'Doctrina de Dios',            en:'Doctrine of God',        color:'#7b2d26', range:[1,5]},
+  man:    {es:'Doctrina del ser humano',     en:'Doctrine of Humanity',   color:'#8a6d1f', range:[6,7]},
+  sal:    {es:'Doctrina de la salvación',    en:'Doctrine of Salvation',  color:'#5b6b3a', range:[8,11]},
+  church: {es:'Doctrina de la iglesia',      en:'Doctrine of the Church', color:'#3f5f63', range:[12,18]},
+  life:   {es:'Vida cristiana',              en:'Christian Life',         color:'#6a4a6b', range:[19,23]},
+  last:   {es:'Eventos finales (Restauración)', en:'Last-Day Events (Restoration)', color:'#8b4a1c', range:[24,28]}
+};
+
+const BELIEFS = [
+ {n:1, cat:'god', icon:'📖', kv:'2 Tim. 3:16, 17',
+  t:{es:'Las Sagradas Escrituras', en:'Holy Scriptures'},
+  w:{es:'ESCRITURAS', en:'SCRIPTURES'},
+  s:{es:'La Biblia, Antiguo y Nuevo Testamento, es la Palabra escrita de Dios, dada por inspiración divina. Es la autoridad suprema para la doctrina, revela la voluntad de Dios y es la medida con la que se prueban el carácter y la experiencia.',
+     en:'The Bible, Old and New Testaments, is God\'s written Word, given by divine inspiration. It is the supreme authority for doctrine, reveals God\'s will, and is the standard by which character and experience are tested.'},
+  refs:'Ps. 119:105; Prov. 30:5, 6; Isa. 8:20; John 17:17; 1 Thess. 2:13; 2 Tim. 3:16, 17; Heb. 4:12; 2 Peter 1:20, 21'},
+ {n:2, cat:'god', icon:'🔺', kv:'Matt. 28:19',
+  t:{es:'La Trinidad', en:'The Trinity'},
+  w:{es:'TRINIDAD', en:'TRINITY'},
+  s:{es:'Hay un solo Dios: Padre, Hijo y Espíritu Santo, una unidad de tres Personas coeternas. Dios es inmortal, todopoderoso y lo sabe todo; está por encima de todo y siempre presente, y es digno de adoración por toda la creación.',
+     en:'There is one God: Father, Son, and Holy Spirit, a unity of three coeternal Persons. God is immortal, all-powerful, all-knowing, above all and ever present, and worthy of worship by all creation.'},
+  refs:'Gen. 1:26; Deut. 6:4; Isa. 6:8; Matt. 28:19; John 3:16; 2 Cor. 1:21, 22; 13:14; Eph. 4:4-6; 1 Peter 1:2'},
+ {n:3, cat:'god', icon:'👑', kv:'1 John 4:8',
+  t:{es:'El Padre', en:'The Father'},
+  w:{es:'PADRE', en:'FATHER'},
+  s:{es:'Dios el Padre eterno es el Creador, la Fuente, el Sustentador y el Soberano de toda la creación. Es justo y santo, misericordioso y bondadoso, lento para la ira y lleno de amor; lo que el Hijo y el Espíritu revelan también muestra cómo es el Padre.',
+     en:'God the eternal Father is the Creator, Source, Sustainer, and Sovereign of all creation. He is just and holy, merciful and gracious, slow to anger and abounding in love; what the Son and the Spirit reveal also shows us the Father.'},
+  refs:'Gen. 1:1; Deut. 4:35; Ps. 110:1, 4; John 3:16; 14:9; 1 Cor. 15:28; 1 Tim. 1:17; 1 John 4:8; Rev. 4:11'},
+ {n:4, cat:'god', icon:'✝️', kv:'John 1:1-3, 14',
+  t:{es:'El Hijo', en:'The Son'},
+  w:{es:'JESUCRISTO', en:'JESUS CHRIST'},
+  s:{es:'Dios el Hijo eterno se encarnó en Jesucristo, verdadero Dios y verdadero hombre. Por medio de Él todo fue creado; vivió sin pecado, murió por nuestros pecados, resucitó, ascendió al cielo para ministrar en nuestro favor y volverá en gloria.',
+     en:'God the eternal Son became incarnate in Jesus Christ, truly God and truly human. Through Him all things were created; He lived without sin, died for our sins, rose again, ascended to minister on our behalf, and will come again in glory.'},
+  refs:'Isa. 53:4-6; Dan. 9:25-27; Luke 1:35; John 1:1-3, 14; 5:22; 10:30; 14:1-3, 9, 13; Rom. 6:23; 1 Cor. 15:3, 4; 2 Cor. 3:18; 5:17-19; Phil. 2:5-11; Col. 1:15-19; Heb. 2:9-18; 8:1, 2'},
+ {n:5, cat:'god', icon:'🕊️', kv:'John 14:16-18, 26',
+  t:{es:'El Espíritu Santo', en:'The Holy Spirit'},
+  w:{es:'ESPIRITU SANTO', en:'HOLY SPIRIT'},
+  s:{es:'Dios el Espíritu eterno participó con el Padre y el Hijo en la creación, la encarnación y la redención. Es una persona como ellos; inspiró a los escritores de la Biblia, atrae y convence a las personas, renueva a quienes responden y concede dones a la iglesia.',
+     en:'God the eternal Spirit was active with the Father and the Son in Creation, incarnation, and redemption. He is a person as they are; He inspired the Bible writers, draws and convicts people, renews those who respond, and gives gifts to the church.'},
+  refs:'Gen. 1:1, 2; 2 Sam. 23:2; Ps. 51:11; Isa. 61:1; Luke 1:35; 4:18; John 14:16-18, 26; 15:26; 16:7-13; Acts 1:8; 5:3; 10:38; Rom. 5:5; 1 Cor. 12:7-11; 2 Cor. 3:18; 2 Peter 1:21'},
+ {n:6, cat:'man', icon:'🌍', kv:'Exod. 20:8-11',
+  t:{es:'La creación', en:'Creation'},
+  w:{es:'CREACION', en:'CREATION'},
+  s:{es:'Dios es el Creador de todas las cosas y en las Escrituras reveló el relato de Su obra: en seis días hizo los cielos, la tierra y todo ser viviente, y descansó el séptimo día. Así estableció el sábado como recordatorio perpetuo de una creación terminada y muy buena.',
+     en:'God is the Creator of all things and has revealed in Scripture the account of His work: in six days He made the heavens, the earth, and every living thing, and rested on the seventh day. He thus established the Sabbath as a perpetual memorial of a finished and very good creation.'},
+  refs:'Gen. 1-2; 5; 11; Exod. 20:8-11; Ps. 19:1-6; 33:6, 9; 104; Isa. 45:12, 18; Acts 17:24; Col. 1:16; Heb. 1:2; 11:3; Rev. 10:6; 14:7'},
+ {n:7, cat:'man', icon:'🧑', kv:'Gen. 1:26-28',
+  t:{es:'La naturaleza humana', en:'The Nature of Humanity'},
+  w:{es:'IMAGEN DE DIOS', en:'IMAGE OF GOD'},
+  s:{es:'Hombres y mujeres fueron creados a imagen de Dios, cada uno como una unidad de cuerpo, mente y espíritu, con libertad para pensar y actuar. Por el pecado heredamos una naturaleza caída, pero Dios en Cristo nos reconcilia y nos llama a amarle, amarnos unos a otros y cuidar el ambiente.',
+     en:'Men and women were made in the image of God, each an indivisible unity of body, mind, and spirit, with freedom to think and act. Through sin we inherit a fallen nature, but God in Christ reconciles us and calls us to love Him, love one another, and care for our environment.'},
+  refs:'Gen. 1:26-28; 2:7, 15; 3; Ps. 8:4-8; 51:5, 10; 58:3; Jer. 17:9; Acts 17:24-28; Rom. 5:12-17; 2 Cor. 5:19, 20; Eph. 2:3; 1 Thess. 5:23; 1 John 3:4; 4:7, 8, 11, 20'},
+ {n:8, cat:'sal', icon:'⚔️', kv:'Rev. 12:4-9',
+  t:{es:'El gran conflicto', en:'The Great Controversy'},
+  w:{es:'GRAN CONFLICTO', en:'CONTROVERSY'},
+  s:{es:'Toda la humanidad está envuelta en un gran conflicto entre Cristo y Satanás acerca del carácter de Dios, Su ley y Su soberanía. Comenzó en el cielo cuando un ser creado se rebeló; en este conflicto Dios ayuda a Su pueblo mediante el Espíritu Santo y los ángeles leales.',
+     en:'All humanity is involved in a great controversy between Christ and Satan regarding the character of God, His law, and His sovereignty. It began in heaven when a created being rebelled; in this conflict God helps His people through the Holy Spirit and loyal angels.'},
+  refs:'Gen. 3; 6-8; Job 1:6-12; Isa. 14:12-14; Ezek. 28:12-18; Rom. 1:19-32; 3:4; 5:12-21; 8:19-22; 1 Cor. 4:9; Heb. 1:14; 1 Peter 5:8; 2 Peter 3:6; Rev. 12:4-9'},
+ {n:9, cat:'sal', icon:'🌅', kv:'1 Cor. 15:3, 4',
+  t:{es:'Vida, muerte y resurrección de Cristo', en:'The Life, Death, and Resurrection of Christ'},
+  w:{es:'EXPIACION', en:'ATONEMENT'},
+  s:{es:'En la vida de perfecta obediencia de Cristo, en Sus sufrimientos, muerte y resurrección, Dios proveyó el único medio de expiación por el pecado. Este sacrificio revela la justicia y el amor de Dios, y Su resurrección proclama el triunfo de Dios sobre el mal.',
+     en:'In Christ\'s life of perfect obedience, His suffering, death, and resurrection, God provided the only means of atonement for sin. This sacrifice reveals God\'s righteousness and love, and His resurrection proclaims God\'s triumph over evil.'},
+  refs:'Gen. 3:15; Ps. 22:1; Isa. 53; John 3:16; 14:30; Rom. 1:4; 3:25; 4:25; 8:3, 4; 1 Cor. 15:3, 4, 20-22; 2 Cor. 5:14, 15, 19-21; Phil. 2:6-11; Col. 2:15; 1 Peter 2:21, 22; 1 John 2:2; 4:10'},
+ {n:10, cat:'sal', icon:'🎁', kv:'Eph. 2:4-10',
+  t:{es:'La experiencia de la salvación', en:'The Experience of Salvation'},
+  w:{es:'SALVACION', en:'SALVATION'},
+  s:{es:'Por Su amor y misericordia infinitos, Dios hizo que Cristo, que no conoció pecado, fuera hecho pecado por nosotros, para que fuéramos justificados en Él. Guiados por el Espíritu, reconocemos nuestra necesidad, nos arrepentimos, aceptamos a Jesús por la fe, somos perdonados y nacemos de nuevo.',
+     en:'In infinite love and mercy God made Christ, who knew no sin, to be sin for us, so that we might be made righteous in Him. Led by the Spirit we sense our need, repent, accept Jesus by faith, are forgiven, and are born again.'},
+  refs:'Gen. 3:15; Isa. 45:22; 53; Jer. 31:31-34; Ezek. 33:11; 36:25-27; Hab. 2:4; Mark 9:23, 24; John 3:3-8, 16; 16:8; Rom. 3:21-26; 8:1-4, 14-17; 5:6-10; 10:17; 12:2; 2 Cor. 5:17-21; Gal. 1:4; 3:13, 14, 26; 4:4-7; Eph. 2:4-10; Col. 1:13, 14; Titus 3:3-7; Heb. 8:7-12; 1 Peter 1:23; 2:21, 22; 2 Peter 1:3, 4; Rev. 13:8'},
+ {n:11, cat:'sal', icon:'🌱', kv:'2 Peter 3:18',
+  t:{es:'Crecer en Cristo', en:'Growing in Christ'},
+  w:{es:'ORACION', en:'PRAYER'},
+  s:{es:'Con Su muerte en la cruz Jesús triunfó sobre las fuerzas del mal, y en Él vivimos en paz, gozo y seguridad de Su amor. Crecemos en Cristo pasando tiempo con Él en oración, estudiando Su Palabra, adorando, reuniéndonos con otros creyentes y sirviendo con compasión.',
+     en:'By His death on the cross Jesus triumphed over the forces of evil, and in Him we live in peace, joy, and the assurance of His love. We grow in Christ by spending time with Him in prayer, studying His Word, worshiping, fellowshipping with other believers, and serving with compassion.'},
+  refs:'1 Chron. 29:11; Ps. 1:1, 2; 23:4; 77:11, 12; Matt. 20:25-28; 25:31-46; Luke 10:17-20; John 20:21; Rom. 8:38, 39; 2 Cor. 3:17, 18; Gal. 5:22-25; Eph. 5:19, 20; 6:12-18; Phil. 3:7-14; Col. 1:13, 14; 2:6, 14, 15; 1 Thess. 5:16-18, 23; Heb. 10:25; James 1:27; 2 Peter 2:9; 3:18; 1 John 4:4'},
+ {n:12, cat:'church', icon:'⛪', kv:'Matt. 16:13-20',
+  t:{es:'La iglesia', en:'The Church'},
+  w:{es:'IGLESIA', en:'CHURCH'},
+  s:{es:'La iglesia es la comunidad de creyentes que confiesan a Jesucristo como Señor y Salvador. Se reúne para adorar, tener comunión, estudiar la Palabra, celebrar la Cena del Señor, servir a la humanidad y proclamar el evangelio al mundo; Cristo es su cabeza.',
+     en:'The church is the community of believers who confess Jesus Christ as Lord and Saviour. It gathers for worship, fellowship, study of the Word, the Lord\'s Supper, service to humanity, and the proclamation of the gospel; Christ is its head.'},
+  refs:'Gen. 12:1-3; Exod. 19:3-7; Matt. 16:13-20; 18:18; 28:19, 20; Acts 2:38-42; 7:38; 1 Cor. 1:2; Eph. 1:22, 23; 2:19-22; 3:8-11; 5:23-27; Col. 1:17, 18; 1 Peter 2:9'},
+ {n:13, cat:'church', icon:'📯', kv:'Rev. 14:6-12',
+  t:{es:'El remanente y su misión', en:'The Remnant and Its Mission'},
+  w:{es:'REMANENTE', en:'REMNANT'},
+  s:{es:'La iglesia universal está formada por todos los que creen de verdad en Cristo, pero en los últimos días se ha llamado a un remanente que guarda los mandamientos de Dios y la fe de Jesús. Su misión es anunciar el mensaje de los tres ángeles: la hora del juicio, la salvación en Cristo y la cercanía de Su segunda venida.',
+     en:'The universal church is composed of all who truly believe in Christ, but in the last days a remnant has been called out to keep the commandments of God and the faith of Jesus. Its mission is to announce the three angels\' messages: the hour of judgment, salvation through Christ, and the approach of His second advent.'},
+  refs:'Dan. 7:9-14; Isa. 1:9; 11:11; Jer. 23:3; Mic. 2:12; 2 Cor. 5:10; 1 Peter 1:16-19; 4:17; 2 Peter 3:10-14; Jude 3, 14; Rev. 12:17; 14:6-12; 18:1-4'},
+ {n:14, cat:'church', icon:'🤝', kv:'Gal. 3:27-29',
+  t:{es:'La unidad en el cuerpo de Cristo', en:'Unity in the Body of Christ'},
+  w:{es:'UNIDAD', en:'UNITY'},
+  s:{es:'La iglesia es un cuerpo con muchos miembros, llamados de toda nación, raza, lengua y pueblo. En Cristo somos una nueva creación: las diferencias de origen, cultura o posición no deben dividirnos, porque todos somos iguales en Él y estamos unidos para testificar.',
+     en:'The church is one body with many members, called from every nation, kindred, tongue, and people. In Christ we are a new creation: differences of background, culture, or status must not divide us, for we are all equal in Christ and united to bear witness.'},
+  refs:'Ps. 133:1; Matt. 28:19, 20; John 17:20-23; Acts 17:26, 27; Rom. 12:4, 5; 1 Cor. 12:12-14; 2 Cor. 5:16, 17; Gal. 3:27-29; Eph. 2:13-16; 4:3-6, 11-16; Col. 3:10-15'},
+ {n:15, cat:'church', icon:'💧', kv:'Rom. 6:1-6',
+  t:{es:'El bautismo', en:'Baptism'},
+  w:{es:'BAUTISMO', en:'BAPTISM'},
+  s:{es:'Mediante el bautismo confesamos nuestra fe en la muerte y resurrección de Jesucristo y somos aceptados como miembros de Su iglesia. Es símbolo de nuestra unión con Cristo y del perdón de los pecados; se realiza por inmersión, tras instrucción en las Escrituras, fe y arrepentimiento.',
+     en:'By baptism we confess our faith in the death and resurrection of Jesus Christ and are received as members of His church. It is a symbol of our union with Christ and the forgiveness of sins; it is by immersion and follows instruction in Scripture, faith, and repentance.'},
+  refs:'Matt. 28:19, 20; Acts 2:38; 16:30-33; 22:16; Rom. 6:1-6; Gal. 3:27; Col. 2:12, 13'},
+ {n:16, cat:'church', icon:'🍞', kv:'1 Cor. 11:23-30',
+  t:{es:'La Cena del Señor', en:'The Lord\'s Supper'},
+  w:{es:'SANTA CENA', en:'COMMUNION'},
+  s:{es:'La Cena del Señor es una participación en los emblemas del cuerpo y la sangre de Jesús como expresión de fe en Él, nuestro Señor y Salvador. La precede el lavamiento de los pies, señal de humildad y servicio, y está abierta a todos los creyentes cristianos.',
+     en:'The Lord\'s Supper is a participation in the emblems of the body and blood of Jesus as an expression of faith in Him, our Lord and Saviour. It is preceded by foot washing, a sign of humility and service, and is open to all believing Christians.'},
+  refs:'Matt. 26:17-30; John 6:48-63; 13:1-17; 1 Cor. 10:16, 17; 11:23-30; Rev. 3:20'},
+ {n:17, cat:'church', icon:'🎨', kv:'1 Cor. 12:7-11',
+  t:{es:'Los dones y ministerios espirituales', en:'Spiritual Gifts and Ministries'},
+  w:{es:'DONES', en:'GIFTS'},
+  s:{es:'Dios concede a todos los miembros de Su iglesia, en toda época, dones espirituales que cada uno debe usar en amoroso servicio a la iglesia y a la humanidad. Repartidos por el Espíritu Santo, equipan a la iglesia para su misión y la edifican en la fe y el amor.',
+     en:'God gives all members of His church in every age spiritual gifts that each is to use in loving ministry for the church and for humanity. Distributed by the Holy Spirit, they equip the church for its mission and build it up in faith and love.'},
+  refs:'Acts 6:1-7; Rom. 12:4-8; 1 Cor. 12:7-11, 27, 28; Eph. 4:8, 11-16; 1 Tim. 3:1-13; 1 Peter 4:10, 11'},
+ {n:18, cat:'church', icon:'🕯️', kv:'Rev. 19:10',
+  t:{es:'El don de profecía', en:'The Gift of Prophecy'},
+  w:{es:'PROFECIA', en:'PROPHECY'},
+  s:{es:'Las Escrituras muestran que uno de los dones del Espíritu Santo es la profecía, una señal de la iglesia remanente; la iglesia cree que se manifestó en el ministerio de Elena G. de White. Sus escritos dan consuelo, guía, instrucción y corrección, pero la Biblia es la norma con la que se prueba toda enseñanza.',
+     en:'The Scriptures testify that one of the gifts of the Holy Spirit is prophecy, an identifying mark of the remnant church; the church believes it was manifested in the ministry of Ellen G. White. Her writings provide comfort, guidance, instruction, and correction, yet the Bible is the standard by which all teaching is tested.'},
+  refs:'Num. 12:6; 2 Chron. 20:20; Amos 3:7; Joel 2:28, 29; Acts 2:14-21; 2 Tim. 3:16, 17; Heb. 1:1-3; Rev. 12:17; 19:10; 22:8, 9'},
+ {n:19, cat:'life', icon:'📜', kv:'Exod. 20:1-17',
+  t:{es:'La ley de Dios', en:'The Law of God'},
+  w:{es:'MANDAMIENTOS', en:'COMMANDMENTS'},
+  s:{es:'Los grandes principios de la ley de Dios están contenidos en los Diez Mandamientos y se ven en la vida de Cristo. Expresan el amor, la voluntad y los propósitos de Dios; la obediencia no es el medio de salvación sino su fruto, y nace del amor y la gratitud.',
+     en:'The great principles of God\'s law are embodied in the Ten Commandments and exemplified in the life of Christ. They express God\'s love, will, and purposes; obedience is not the means of salvation but its fruit, flowing from love and gratitude.'},
+  refs:'Exod. 20:1-17; Deut. 28:1-14; Ps. 19:7-14; 40:7, 8; Matt. 5:17-20; 22:36-40; John 14:15; 15:7-10; Rom. 8:3, 4; Eph. 2:8-10; Heb. 8:8-10; 1 John 2:3; 5:3; Rev. 12:17; 14:12'},
+ {n:20, cat:'life', icon:'🕰️', kv:'Exod. 20:8-11',
+  t:{es:'El sábado', en:'The Sabbath'},
+  w:{es:'SABADO', en:'SABBATH'},
+  s:{es:'Después de los seis días de la creación, el Creador descansó el séptimo día e instituyó el sábado para toda la humanidad como monumento de la creación. El cuarto mandamiento pide guardarlo como día de descanso, adoración y servicio; se observa desde la puesta del sol del viernes hasta la del sábado.',
+     en:'After the six days of Creation, the Creator rested on the seventh day and instituted the Sabbath for all people as a memorial of Creation. The fourth commandment asks us to keep it as a day of rest, worship, and ministry; it is kept from sunset Friday to sunset Saturday.'},
+  refs:'Gen. 2:1-3; Exod. 20:8-11; 31:13-17; Lev. 23:32; Deut. 5:12-15; Isa. 56:5, 6; 58:13, 14; Ezek. 20:12, 20; Matt. 12:1-12; Mark 1:32; Luke 4:16; Heb. 4:1-11'},
+ {n:21, cat:'life', icon:'🪙', kv:'Mal. 3:8-12',
+  t:{es:'La mayordomía', en:'Stewardship'},
+  w:{es:'MAYORDOMIA', en:'STEWARDSHIP'},
+  s:{es:'Somos mayordomos de Dios: Él nos ha confiado tiempo y oportunidades, capacidades y posesiones, y las bendiciones de la tierra y sus recursos. Reconocemos que Dios es el dueño sirviéndole fielmente, devolviendo diezmos y dando ofrendas para apoyar la predicación del evangelio.',
+     en:'We are God\'s stewards: He has entrusted us with time and opportunities, abilities and possessions, and the blessings of the earth and its resources. We acknowledge His ownership by faithful service, returning tithes and giving offerings to support the proclamation of the gospel.'},
+  refs:'Gen. 1:26-28; 2:15; 1 Chron. 29:14; Haggai 1:3-11; Mal. 3:8-12; Matt. 23:23; Rom. 15:26, 27; 1 Cor. 9:9-14; 2 Cor. 8:1-15; 9:7'},
+ {n:22, cat:'life', icon:'🍎', kv:'1 Cor. 6:19, 20',
+  t:{es:'La conducta cristiana', en:'Christian Behavior'},
+  w:{es:'TEMPLO', en:'TEMPLE'},
+  s:{es:'Estamos llamados a ser un pueblo piadoso que piensa, siente y actúa en armonía con los principios del cielo, cuidando el cuerpo como templo del Espíritu Santo. Esto incluye vestir con sencillez y modestia, buscar entretenimiento sano, hacer ejercicio y descansar, y abstenernos del alcohol, el tabaco, las drogas y los alimentos que la Biblia llama inmundos.',
+     en:'We are called to be a godly people who think, feel, and act in harmony with the principles of heaven, caring for our bodies as the temple of the Holy Spirit. This includes simple, modest dress, wholesome entertainment, exercise and rest, and abstaining from alcohol, tobacco, drugs, and foods the Bible calls unclean.'},
+  refs:'Gen. 7:2; Exod. 20:15; Lev. 11:1-47; Ps. 106:3; Rom. 12:1, 2; 1 Cor. 6:19, 20; 10:31; 2 Cor. 6:14-7:1; 10:5; Eph. 5:1-21; Phil. 2:4; 4:8; 1 Tim. 2:9, 10; Titus 2:11, 12; 1 Peter 3:1-4; 1 John 2:6; 3 John 2'},
+ {n:23, cat:'life', icon:'🏡', kv:'Gen. 2:18-25',
+  t:{es:'El matrimonio y la familia', en:'Marriage and the Family'},
+  w:{es:'FAMILIA', en:'FAMILY'},
+  s:{es:'El matrimonio fue establecido por Dios en el Edén como una unión para toda la vida entre un hombre y una mujer en amoroso compañerismo. La familia es un lugar donde sus miembros crecen en la fe: los padres guían a sus hijos hacia Cristo con amor, y todos se respetan y cuidan.',
+     en:'Marriage was established by God in Eden as a lifelong union between a man and a woman in loving companionship. The family is a place where its members grow in faith: parents lovingly guide their children to Christ, and all respect and care for one another.'},
+  refs:'Gen. 2:18-25; Exod. 20:12; Deut. 6:5-9; Prov. 22:6; Mal. 4:5, 6; Matt. 5:31, 32; 19:3-9, 12; Mark 10:11, 12; John 2:1-11; 1 Cor. 7:7, 10, 11; 2 Cor. 6:14; Eph. 5:21-33; 6:1-4'},
+ {n:24, cat:'last', icon:'🏛️', kv:'Heb. 8:1-5',
+  t:{es:'El ministerio de Cristo en el santuario celestial', en:'Christ\'s Ministry in the Heavenly Sanctuary'},
+  w:{es:'SANTUARIO', en:'SANCTUARY'},
+  s:{es:'Hay un santuario en el cielo donde Cristo ministra en nuestro favor y pone a disposición de los creyentes los beneficios de Su sacrificio. En 1844, al terminar el período profético de los 2300 días, comenzó la segunda y última fase de Su ministerio: un juicio investigador que precede a Su segunda venida.',
+     en:'There is a sanctuary in heaven where Christ ministers on our behalf, making available to believers the benefits of His sacrifice. In 1844, at the end of the prophetic period of 2300 days, He entered the second and last phase of His ministry: an investigative judgment that precedes His second coming.'},
+  refs:'Lev. 16; Num. 14:34; Ezek. 4:6; Dan. 7:9-27; 8:13, 14; 9:24-27; Heb. 1:3; 2:16, 17; 4:14-16; 8:1-5; 9:11-28; 10:19-22; Rev. 8:3-5; 11:19; 14:6, 7; 20:12; 14:12; 22:11, 12'},
+ {n:25, cat:'last', icon:'☁️', kv:'John 14:1-3',
+  t:{es:'La segunda venida de Cristo', en:'The Second Coming of Christ'},
+  w:{es:'SEGUNDA VENIDA', en:'SECOND COMING'},
+  s:{es:'La segunda venida de Cristo es la bendita esperanza de la iglesia y el gran momento culminante del evangelio. Será literal, personal, visible y mundial; el cumplimiento de las profecías indica que está cerca, por eso debemos estar preparados en todo momento.',
+     en:'The second coming of Christ is the blessed hope of the church, the grand climax of the gospel. It will be literal, personal, visible, and worldwide; the fulfilment of prophecy indicates that it is near, so we should be ready at all times.'},
+  refs:'Matt. 24; Mark 13; Luke 21; John 14:1-3; Acts 1:9-11; 1 Cor. 15:51-54; 1 Thess. 4:13-18; 5:1-6; 2 Thess. 1:7-10; 2:8; 2 Tim. 3:1-5; Titus 2:13; Heb. 9:28; Rev. 1:7; 14:14-20; 19:11-21'},
+ {n:26, cat:'last', icon:'🌄', kv:'1 Thess. 4:13-17',
+  t:{es:'La muerte y la resurrección', en:'Death and Resurrection'},
+  w:{es:'RESURRECCION', en:'RESURRECTION'},
+  s:{es:'La paga del pecado es la muerte, pero Dios, el único que tiene inmortalidad, dará vida eterna a Sus redimidos; hasta ese día, la muerte es un estado inconsciente. Cuando Cristo venga, los justos resucitados y los justos vivos serán glorificados; la segunda resurrección, la de los impíos, ocurrirá mil años después.',
+     en:'The wages of sin is death, but God, who alone is immortal, will grant eternal life to His redeemed; until that day death is an unconscious state. When Christ returns, the resurrected and living righteous will be glorified; the second resurrection, of the unrighteous, will take place a thousand years later.'},
+  refs:'Job 19:25-27; Ps. 146:3, 4; Eccl. 9:5, 6, 10; Dan. 12:2, 13; Isa. 25:8; John 5:28, 29; 11:11-14; Rom. 6:23; 16; 1 Cor. 15:51-54; Col. 3:4; 1 Thess. 4:13-17; 1 Tim. 6:15; Rev. 20:1-10'},
+ {n:27, cat:'last', icon:'🔥', kv:'Rev. 20',
+  t:{es:'El milenio y el fin del pecado', en:'The Millennium and the End of Sin'},
+  w:{es:'MILENIO', en:'MILLENNIUM'},
+  s:{es:'El milenio es el reinado de mil años de Cristo con Sus santos en el cielo, entre la primera y la segunda resurrección; mientras tanto la tierra queda desolada. Al final, Cristo con Sus santos y la Santa Ciudad desciende; el fuego de Dios consume a los impíos y purifica la tierra, y el universo queda libre del pecado para siempre.',
+     en:'The millennium is the thousand-year reign of Christ with His saints in heaven between the first and second resurrections; meanwhile the earth lies desolate. At its close Christ with His saints and the Holy City descends; fire from God consumes the wicked and cleanses the earth, and the universe is freed from sin forever.'},
+  refs:'Jer. 4:23-26; Ezek. 28:18, 19; Mal. 4:1; 1 Cor. 6:2, 3; Rev. 20; 21:1-5'},
+ {n:28, cat:'last', icon:'🌈', kv:'Rev. 21:1-7',
+  t:{es:'La Tierra Nueva', en:'The New Earth'},
+  w:{es:'TIERRA NUEVA', en:'NEW EARTH'},
+  s:{es:'En la tierra nueva, donde mora la justicia, Dios dará un hogar eterno a los redimidos y un ambiente perfecto de vida, amor, gozo y aprendizaje en Su presencia. Allí no habrá más dolor ni muerte; el gran conflicto habrá terminado y toda la creación proclamará que Dios es amor.',
+     en:'On the new earth, in which righteousness dwells, God will provide an eternal home for the redeemed and a perfect environment for everlasting life, love, joy, and learning in His presence. There will be no more pain or death; the great controversy will be ended, and all creation will declare that God is love.'},
+  refs:'Isa. 35; 65:17-25; Matt. 5:5; 2 Peter 3:13; Rev. 11:15; 21:1-7; 22:1-5'}
+];
+
+/* Abreviaturas bíblicas inglés → español */
+const BOOKS_ES = [
+ ['1 Thess.','1 Tes.'],['2 Thess.','2 Tes.'],['1 Chron.','1 Crón.'],['2 Chron.','2 Crón.'],['2 Sam.','2 Sam.'],
+ ['1 Peter','1 Ped.'],['2 Peter','2 Ped.'],['1 John','1 Juan'],['3 John','3 Juan'],['1 Cor.','1 Cor.'],['2 Cor.','2 Cor.'],
+ ['1 Tim.','1 Tim.'],['2 Tim.','2 Tim.'],['Gen.','Gén.'],['Exod.','Éx.'],['Lev.','Lev.'],['Num.','Núm.'],['Deut.','Deut.'],
+ ['Job','Job'],['Ps.','Sal.'],['Prov.','Prov.'],['Eccl.','Ecl.'],['Isa.','Isa.'],['Jer.','Jer.'],['Ezek.','Eze.'],['Dan.','Dan.'],
+ ['Joel','Joel'],['Amos','Amós'],['Mic.','Miq.'],['Hab.','Hab.'],['Haggai','Hag.'],['Mal.','Mal.'],['Matt.','Mat.'],['Mark','Mar.'],
+ ['Luke','Luc.'],['John','Juan'],['Acts','Hech.'],['Rom.','Rom.'],['Gal.','Gál.'],['Eph.','Efe.'],['Phil.','Fil.'],['Col.','Col.'],
+ ['Titus','Tito'],['Heb.','Heb.'],['James','Sant.'],['Jude','Judas'],['Rev.','Apoc.']
+];
+function refLang(r, lang){
+  if(lang!=='es') return r;
+  let out = r;
+  const tokens = [];
+  BOOKS_ES.forEach(([en,es],i)=>{
+    const re = new RegExp('(^|[;\\s])'+en.replace(/[.]/g,'\\.')+'(?=\\s|$)','g');
+    out = out.replace(re,(m,p)=>{tokens.push(es);return p+'\u0000'+(tokens.length-1)+'\u0001';});
+  });
+  return out.replace(/\u0000(\d+)\u0001/g,(m,i)=>tokens[+i]);
+}
+
+/* Datos extra para el concurso (hechos tomados de los enunciados) */
+const FACTS = [
+ {d:1, q:{es:'¿Cuántas creencias fundamentales tiene la Iglesia Adventista?', en:'How many fundamental beliefs does the Adventist Church hold?'}, a:['28','10','12','40']},
+ {d:1, q:{es:'¿En cuántos días creó Dios los cielos y la tierra, según la creencia 6?', en:'In how many days did God create the heavens and the earth, according to belief 6?'}, a:[{es:'Seis',en:'Six'},{es:'Siete',en:'Seven'},{es:'Tres',en:'Three'},{es:'Cuarenta',en:'Forty'}]},
+ {d:1, q:{es:'¿Cuántas Personas forman la Trinidad?', en:'How many Persons make up the Trinity?'}, a:[{es:'Tres',en:'Three'},{es:'Dos',en:'Two'},{es:'Una',en:'One'},{es:'Cuatro',en:'Four'}]},
+ {d:1, q:{es:'¿Cuántos años dura el milenio?', en:'How many years does the millennium last?'}, a:['1000','100','7','2300']},
+ {d:2, q:{es:'¿Cómo se realiza el bautismo según la creencia 15?', en:'How is baptism performed according to belief 15?'}, a:[{es:'Por inmersión',en:'By immersion'},{es:'Por aspersión',en:'By sprinkling'},{es:'Con aceite',en:'With oil'},{es:'Solo con una oración',en:'With a prayer only'}]},
+ {d:2, q:{es:'¿Qué acto de humildad precede a la Cena del Señor?', en:'Which act of humility precedes the Lord\'s Supper?'}, a:[{es:'El lavamiento de los pies',en:'Foot washing'},{es:'Un ayuno de 40 días',en:'A 40-day fast'},{es:'Encender velas',en:'Lighting candles'},{es:'Cantar un himno',en:'Singing a hymn'}]},
+ {d:2, q:{es:'¿Desde cuándo hasta cuándo se guarda el sábado?', en:'From when to when is the Sabbath kept?'}, a:[{es:'De la puesta del sol del viernes a la del sábado',en:'From sunset Friday to sunset Saturday'},{es:'De medianoche a medianoche del domingo',en:'Midnight to midnight on Sunday'},{es:'Solo la mañana del sábado',en:'Only Saturday morning'},{es:'De lunes a viernes',en:'Monday to Friday'}]},
+ {d:2, q:{es:'¿Qué devuelven los mayordomos fieles, según la creencia 21?', en:'What do faithful stewards return, according to belief 21?'}, a:[{es:'Diezmos y ofrendas',en:'Tithes and offerings'},{es:'Solo tiempo libre',en:'Only free time'},{es:'Nada',en:'Nothing'},{es:'Impuestos',en:'Taxes'}]},
+ {d:2, q:{es:'Según la creencia 22, nuestro cuerpo es templo de...', en:'According to belief 22, our body is the temple of...'}, a:[{es:'El Espíritu Santo',en:'The Holy Spirit'},{es:'Los ángeles',en:'The angels'},{es:'La iglesia',en:'The church'},{es:'La ley',en:'The law'}]},
+ {d:2, q:{es:'¿Dónde estableció Dios el matrimonio?', en:'Where did God establish marriage?'}, a:[{es:'En el Edén',en:'In Eden'},{es:'En el monte Sinaí',en:'On Mount Sinai'},{es:'En Jerusalén',en:'In Jerusalem'},{es:'En Egipto',en:'In Egypt'}]},
+ {d:2, q:{es:'¿Dónde contienen sus grandes principios la ley de Dios?', en:'Where are the great principles of God\'s law embodied?'}, a:[{es:'En los Diez Mandamientos',en:'In the Ten Commandments'},{es:'En el libro de Levítico solamente',en:'Only in Leviticus'},{es:'En las tradiciones',en:'In traditions'},{es:'En el Apocalipsis',en:'In Revelation'}]},
+ {d:3, q:{es:'¿En qué año comenzó la fase final del ministerio de Cristo en el santuario celestial?', en:'In what year did the final phase of Christ\'s ministry in the heavenly sanctuary begin?'}, a:['1844','1798','1863','1888']},
+ {d:3, q:{es:'¿Qué período profético terminó en 1844?', en:'Which prophetic period ended in 1844?'}, a:[{es:'Los 2300 días',en:'The 2300 days'},{es:'Las 70 semanas',en:'The 70 weeks'},{es:'Los 1000 años',en:'The 1000 years'},{es:'Los 40 años',en:'The 40 years'}]},
+ {d:3, q:{es:'¿En qué ministerio identifica la iglesia el don de profecía?', en:'In whose ministry does the church see the gift of prophecy manifested?'}, a:[{es:'Elena G. de White',en:'Ellen G. White'},{es:'Martín Lutero',en:'Martin Luther'},{es:'Juan Wesley',en:'John Wesley'},{es:'Guillermo Miller',en:'William Miller'}]},
+ {d:3, q:{es:'¿Qué proclama el remanente?', en:'What does the remnant proclaim?'}, a:[{es:'El mensaje de los tres ángeles',en:'The three angels\' messages'},{es:'Las siete trompetas',en:'The seven trumpets'},{es:'Los doce apóstoles',en:'The twelve apostles'},{es:'Las cinco vírgenes',en:'The five virgins'}]},
+ {d:3, q:{es:'Según la creencia 19, la obediencia a la ley es... de la salvación', en:'According to belief 19, obedience is ... of salvation'}, a:[{es:'El fruto',en:'The fruit'},{es:'El precio',en:'The price'},{es:'La causa',en:'The cause'},{es:'El reemplazo',en:'The replacement'}]},
+ {d:3, q:{es:'Según la creencia 26, ¿cómo es el estado de la muerte?', en:'According to belief 26, what is the state of death?'}, a:[{es:'Un estado inconsciente',en:'An unconscious state'},{es:'Un viaje al cielo',en:'A journey to heaven'},{es:'Una reencarnación',en:'A reincarnation'},{es:'Un sueño con visiones',en:'A dream with visions'}]},
+ {d:3, q:{es:'¿Cuál creencia se añadió en 2005, completando las 28?', en:'Which belief was added in 2005, completing the 28?'}, a:[{es:'Crecer en Cristo',en:'Growing in Christ'},{es:'El sábado',en:'The Sabbath'},{es:'La Tierra Nueva',en:'The New Earth'},{es:'El bautismo',en:'Baptism'}]},
+ {d:3, q:{es:'¿En cuántas categorías se organizan las 28 creencias?', en:'Into how many categories are the 28 beliefs organized?'}, a:['6','4','7','12']}
+];
+
+/* Palabras adicionales para el ahorcado */
+const EXTRA_WORDS = {
+  es:[['BIBLIA','📖'],['ESPERANZA','🌅'],['GRACIA','🎁'],['AMOR','❤️'],['FE','🙏'],['ANGEL','👼'],['CIELO','☁️'],['EDEN','🌳'],['PERDON','🕊️'],['ADORACION','🎶']],
+  en:[['BIBLE','📖'],['HOPE','🌅'],['GRACE','🎁'],['LOVE','❤️'],['FAITH','🙏'],['ANGEL','👼'],['HEAVEN','☁️'],['EDEN','🌳'],['FORGIVENESS','🕊️'],['WORSHIP','🎶']]
+};
+/* =====================================================================
+   NÚCLEO: idioma, estado, sonido, gamificación, ventanas
+   ===================================================================== */
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const h = (tag,attrs={},...kids)=>{const e=document.createElement(tag);for(const k in attrs){if(k==='on')for(const ev in attrs.on)e.addEventListener(ev,attrs.on[ev]);else if(k==='style')e.style.cssText=attrs[k];else if(k in e&&k!=='list')e[k]=attrs[k];else e.setAttribute(k,attrs[k]);}kids.flat().forEach(c=>c!=null&&e.append(c.nodeType?c:document.createTextNode(c)));return e;};
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick = a=>a[Math.floor(Math.random()*a.length)];
+const USER='ethan', PASS='2019e', OS_NAME={es:'Esperanza 28',en:'Hope 28'};
+
+/* ---------------- textos de la interfaz ---------------- */
+const TX = {
+es:{loginTitle:'Inicio de sesión',welcomeBack:'¡Bienvenido a Esperanza 28!',user:'Usuario',pass:'Contraseña',enter:'Entrar',badLogin:'Usuario o contraseña incorrectos',
+ start:'Inicio',apps:'Aplicaciones',games:'Juegos',office:'Oficina',system:'Sistema',search:'Buscar…',logout:'Cerrar sesión',settings:'Ajustes',
+ beliefs:'Las 28 Creencias',writer:'Procesador de texto',sheet:'Hoja de cálculo',slides:'Presentaciones',paint:'Dibujo',memory:'Memoria',hangman:'Ahorcado',
+ millionaire:'¿Quién quiere ser millonario?',flash:'Quiz relámpago',achievements:'Logros y certificados',files:'Mis archivos',calc:'Calculadora',about:'Acerca de',
+ level:'Nivel',xp:'XP',beliefOfDay:'Creencia del día',progress:'Tu progreso',studied:'estudiadas',open:'Abrir',
+ markStudied:'Marcar como estudiada',alreadyStudied:'Estudiada ✓',miniQuiz:'Mini-reto',listen:'Escuchar',refs:'Referencias bíblicas',keyVerse:'Texto clave',
+ whichRef:'¿Cuál de estos pasajes aparece en esta creencia?',correct:'¡Correcto!',wrong:'Incorrecto',studyPath:'Ruta de estudio',official:'Texto oficial en adventist.org',
+ newDoc:'Nuevo',save:'Guardar',saved:'Guardado',exportDoc:'Exportar .doc',exportHtml:'Exportar .html',print:'Imprimir',insertBelief:'Insertar creencia…',docTitle:'Título del documento',words:'palabras',chars:'caracteres',openSaved:'Abrir guardado…',untitled:'Sin título',table:'Tabla',date:'Fecha',line:'Línea',
+ exportCsv:'Exportar CSV',template:'Plantilla: Mayordomía',formula:'Fórmula',clear:'Limpiar',
+ addSlide:'+ Diapositiva',delSlide:'Eliminar',present:'▶ Presentar',theme:'Tema',genCat:'Generar desde categoría…',up:'Subir',down:'Bajar',slideTitle:'Título',slideBody:'Escribe aquí el contenido…',exitHint:'← → para navegar · Esc para salir',
+ pencil:'Lápiz',brush:'Pincel',eraser:'Borrador',lineT:'Línea',rect:'Rectángulo',circle:'Círculo',fill:'Relleno',stamp:'Sello',undo:'Deshacer',download:'Descargar PNG',coloring:'Colorear…',size:'Grosor',
+ easy:'Fácil',medium:'Medio',hard:'Difícil',moves:'Movimientos',time:'Tiempo',newGame:'Nuevo juego',youWin:'¡Ganaste!',youLose:'¡Oh no! La palabra era',hint:'Pista',lives:'Vidas',
+ q:'Pregunta',walk:'Retirarse',fifty:'50:50',audience:'Público',phone:'Llamada',friendSays:'Tu amigo dice: «Creo que es',sure:'estoy bastante seguro»',notSure:'no estoy muy seguro»',
+ audienceSays:'El público votó así:',finalAns:'¿Es tu respuesta final?',won:'¡Ganaste',youTake:'Te llevas',playAgain:'Jugar de nuevo',startGame:'Comenzar',
+ whichNumber:'¿Qué número tiene la creencia «{t}»?',whichIsN:'¿Cuál es la creencia número {n}?',whichDesc:'¿Qué creencia se describe así?',whichRefQ:'¿En qué creencia aparece el pasaje {r}?',whichCat:'¿A qué grupo pertenece «{t}»?',
+ score:'Puntos',streak:'Racha',timeUp:'¡Se acabó el tiempo!',
+ unlocked:'¡Logro desbloqueado!',levelUp:'¡Subiste de nivel!',certificate:'Certificado',getCert:'Descargar certificado',locked:'Bloqueado',stats:'Estadísticas',levels:'Niveles',close:'Cerrar',
+ appearance:'Apariencia',language:'Idioma',sound:'Sonido',account:'Cuenta',wallpaper:'Fondo de pantalla',font:'Tipo de fuente',fontSize:'Tamaño de letra',customColor:'Color sólido',uploadImg:'Imagen propia…',
+ soundOn:'Sonidos activados',reset:'Reiniciar todo el progreso',resetConfirm:'¿Seguro? Se borrarán XP, logros y archivos.',preview:'Vista previa: «Bienaventurados los que guardan la Palabra»',
+ fileDocs:'Documentos',fileSheets:'Hojas',fileDecks:'Presentaciones',fileDraw:'Dibujos',del:'Borrar',empty:'(vacío)',
+ certOf:'CERTIFICADO DE LOGRO',certLevel:'CERTIFICADO DE NIVEL',grantedTo:'Se otorga con alegría a',forAch:'por haber alcanzado',dateL:'Fecha',sign:'Esperanza 28 · Sistema educativo',
+ aboutTxt:'Esperanza 28 es un entorno educativo y gamificado inspirado en las 28 Creencias Fundamentales de la Iglesia Adventista del Séptimo Día. Los títulos y referencias bíblicas provienen de adventist.org; los resúmenes son paráfrasis breves. Para el texto completo y oficial visita el sitio de la iglesia.',
+ dayStreak:'Días seguidos',totalXp:'XP total',gamesWon:'Partidas ganadas',ctxWall:'Cambiar fondo…',ctxArrange:'Ordenar iconos',ctxSettings:'Ajustes',hello:'Hola',
+ gen:'Generar',cancel:'Cancelar',stars:'Estrellas',bestScore:'Mejor puntaje'},
+en:{loginTitle:'Sign in',welcomeBack:'Welcome to Hope 28!',user:'Username',pass:'Password',enter:'Sign in',badLogin:'Wrong username or password',
+ start:'Start',apps:'Applications',games:'Games',office:'Office',system:'System',search:'Search…',logout:'Sign out',settings:'Settings',
+ beliefs:'The 28 Beliefs',writer:'Word Processor',sheet:'Spreadsheet',slides:'Presentations',paint:'Paint',memory:'Memory',hangman:'Hangman',
+ millionaire:'Who Wants to Be a Millionaire?',flash:'Lightning Quiz',achievements:'Achievements & Certificates',files:'My Files',calc:'Calculator',about:'About',
+ level:'Level',xp:'XP',beliefOfDay:'Belief of the day',progress:'Your progress',studied:'studied',open:'Open',
+ markStudied:'Mark as studied',alreadyStudied:'Studied ✓',miniQuiz:'Mini challenge',listen:'Listen',refs:'Bible references',keyVerse:'Key text',
+ whichRef:'Which of these passages appears in this belief?',correct:'Correct!',wrong:'Wrong',studyPath:'Study path',official:'Official text on adventist.org',
+ newDoc:'New',save:'Save',saved:'Saved',exportDoc:'Export .doc',exportHtml:'Export .html',print:'Print',insertBelief:'Insert belief…',docTitle:'Document title',words:'words',chars:'characters',openSaved:'Open saved…',untitled:'Untitled',table:'Table',date:'Date',line:'Line',
+ exportCsv:'Export CSV',template:'Template: Stewardship',formula:'Formula',clear:'Clear',
+ addSlide:'+ Slide',delSlide:'Delete',present:'▶ Present',theme:'Theme',genCat:'Generate from category…',up:'Up',down:'Down',slideTitle:'Title',slideBody:'Write your content here…',exitHint:'← → to navigate · Esc to exit',
+ pencil:'Pencil',brush:'Brush',eraser:'Eraser',lineT:'Line',rect:'Rectangle',circle:'Circle',fill:'Fill',stamp:'Stamp',undo:'Undo',download:'Download PNG',coloring:'Coloring…',size:'Size',
+ easy:'Easy',medium:'Medium',hard:'Hard',moves:'Moves',time:'Time',newGame:'New game',youWin:'You win!',youLose:'Oh no! The word was',hint:'Hint',lives:'Lives',
+ q:'Question',walk:'Walk away',fifty:'50:50',audience:'Audience',phone:'Phone',friendSays:'Your friend says: "I think it is',sure:'I\'m pretty sure"',notSure:'I\'m not very sure"',
+ audienceSays:'The audience voted:',finalAns:'Is that your final answer?',won:'You won',youTake:'You take home',playAgain:'Play again',startGame:'Start',
+ whichNumber:'What number is the belief "{t}"?',whichIsN:'Which is belief number {n}?',whichDesc:'Which belief is described here?',whichRefQ:'In which belief does the passage {r} appear?',whichCat:'Which group does "{t}" belong to?',
+ score:'Score',streak:'Streak',timeUp:'Time is up!',
+ unlocked:'Achievement unlocked!',levelUp:'Level up!',certificate:'Certificate',getCert:'Download certificate',locked:'Locked',stats:'Statistics',levels:'Levels',close:'Close',
+ appearance:'Appearance',language:'Language',sound:'Sound',account:'Account',wallpaper:'Wallpaper',font:'Font',fontSize:'Font size',customColor:'Solid color',uploadImg:'Your own image…',
+ soundOn:'Sounds on',reset:'Reset all progress',resetConfirm:'Are you sure? XP, achievements and files will be erased.',preview:'Preview: "Blessed are those who keep the Word"',
+ fileDocs:'Documents',fileSheets:'Sheets',fileDecks:'Presentations',fileDraw:'Drawings',del:'Delete',empty:'(empty)',
+ certOf:'CERTIFICATE OF ACHIEVEMENT',certLevel:'CERTIFICATE OF LEVEL',grantedTo:'Joyfully presented to',forAch:'for achieving',dateL:'Date',sign:'Hope 28 · Learning system',
+ aboutTxt:'Hope 28 is a gamified learning environment inspired by the 28 Fundamental Beliefs of the Seventh-day Adventist Church. Titles and Bible references come from adventist.org; the summaries are short paraphrases. For the full official text visit the church website.',
+ dayStreak:'Day streak',totalXp:'Total XP',gamesWon:'Games won',ctxWall:'Change wallpaper…',ctxArrange:'Arrange icons',ctxSettings:'Settings',hello:'Hi',
+ gen:'Generate',cancel:'Cancel',stars:'Stars',bestScore:'Best score'}
+};
+
+/* ---------------- estado persistente ---------------- */
+const KEY='esperanza28-os-v1';
+const DEF = ()=>({xp:0,read:{},quizOk:{},ach:{},lvCerts:{},stats:{mem:0,memHard:0,hang:0,millBest:0,flashBest:0,quizRight:0,games:0,formula:0,presented:0},
+  set:{lang:'es',font:0,fs:15,wall:'sunset',color:'#3f5f63',img:'',sound:true},docs:[],sheets:[],decks:[],draws:[],streak:{last:'',n:0}});
+let S = DEF();
+try{const raw=localStorage.getItem(KEY); if(raw){const o=JSON.parse(raw); S=Object.assign(DEF(),o); S.stats=Object.assign(DEF().stats,o.stats||{}); S.set=Object.assign(DEF().set,o.set||{});}}catch(e){}
+let saveT; function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){console.warn('storage',e);}},150);}
+const L = ()=>S.set.lang;
+const t = (k,vars)=>{let s=(TX[L()]&&TX[L()][k])||TX.es[k]||k; if(vars)for(const v in vars)s=s.replace('{'+v+'}',vars[v]); return s;};
+const tl = o=>o==null?'':(typeof o==='string'?o:(o[L()]||o.es));
+
+/* listeners de cambio de idioma */
+const langHooks=new Set();
+function applyI18n(root=document){
+  $$('[data-i]',root).forEach(e=>e.textContent=t(e.dataset.i));
+  $$('[data-ph]',root).forEach(e=>e.placeholder=t(e.dataset.ph));
+  $$('[data-ti]',root).forEach(e=>e.title=t(e.dataset.ti));
+}
+function setLang(l){S.set.lang=l;document.documentElement.lang=l;save();applyI18n();langHooks.forEach(f=>{try{f()}catch(e){console.error(e)}});renderDesktop();renderStart();updTray();if(window.OS_READY)unlock('bilingual');}
+
+/* ---------------- sonido (Web Audio) ---------------- */
+let AC;
+function beep(type='click'){
+  if(!S.set.sound)return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
+  const seq={click:[[660,.05]],open:[[523,.06],[784,.08]],ok:[[660,.08],[880,.12]],bad:[[220,.18],[180,.2]],xp:[[880,.05],[1175,.08]],
+    level:[[523,.1],[659,.1],[784,.1],[1047,.25]],ach:[[784,.1],[988,.1],[1175,.1],[1568,.3]],close:[[440,.05],[330,.07]],flip:[[520,.03]],win:[[523,.12],[659,.12],[784,.12],[1047,.12],[784,.1],[1047,.35]]}[type]||[[600,.05]];
+  let tt=AC.currentTime;
+  seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type==='bad'?'sawtooth':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.12,tt);g.gain.exponentialRampToValueAtTime(.001,tt+d);o.connect(g);g.connect(AC.destination);o.start(tt);o.stop(tt+d+.02);tt+=d*.9;});
+}
+
+/* ---------------- niveles y logros ---------------- */
+const LV_XP=[0,100,250,450,700,1000,1400,1900,2500,3200,4000,5000];
+const LV_T={es:['Buscador','Oyente','Aprendiz','Estudiante','Discípulo','Mayordomo','Servidor','Embajador','Misionero','Heraldo','Centinela','Pionero de la Esperanza'],
+            en:['Seeker','Listener','Apprentice','Student','Disciple','Steward','Servant','Ambassador','Missionary','Herald','Sentinel','Pioneer of Hope']};
+const lvOf = xp=>{let l=0;LV_XP.forEach((v,i)=>{if(xp>=v)l=i;});return l;};
+const lvTitle = i=>LV_T[L()][i];
+function lvProgress(){const l=lvOf(S.xp);if(l>=LV_XP.length-1)return 1;return (S.xp-LV_XP[l])/(LV_XP[l+1]-LV_XP[l]);}
+const readCount=()=>Object.keys(S.read).length;
+const catDone=c=>{const [a,b]=CATS[c].range;for(let i=a;i<=b;i++)if(!S.read[i])return false;return true;};
+
+const ACH=[
+ {id:'welcome',ic:'🚪',xp:20,t:{es:'¡Bienvenido!',en:'Welcome!'},d:{es:'Inicia sesión por primera vez',en:'Sign in for the first time'},test:()=>true},
+ {id:'read1',ic:'📗',xp:20,t:{es:'Primera página',en:'First page'},d:{es:'Estudia tu primera creencia',en:'Study your first belief'},test:()=>readCount()>=1},
+ {id:'read7',ic:'📘',xp:50,t:{es:'Una semana de estudio',en:'A week of study'},d:{es:'Estudia 7 creencias',en:'Study 7 beliefs'},test:()=>readCount()>=7},
+ {id:'read14',ic:'📙',xp:80,t:{es:'Mitad del camino',en:'Halfway there'},d:{es:'Estudia 14 creencias',en:'Study 14 beliefs'},test:()=>readCount()>=14},
+ {id:'read28',ic:'🏅',xp:200,t:{es:'¡Las 28 creencias!',en:'All 28 beliefs!'},d:{es:'Estudia las 28 creencias fundamentales',en:'Study all 28 fundamental beliefs'},test:()=>readCount()>=28},
+ ...Object.keys(CATS).map(c=>({id:'cat_'+c,ic:'🎖️',xp:60,t:{es:'Maestro: '+CATS[c].es,en:'Master: '+CATS[c].en},d:{es:'Completa la sección «'+CATS[c].es+'»',en:'Complete the "'+CATS[c].en+'" section'},test:()=>catDone(c)})),
+ {id:'quiz10',ic:'🎯',xp:60,t:{es:'Puntería bíblica',en:'Bible sharpshooter'},d:{es:'Acierta 10 mini-retos de creencias',en:'Get 10 belief mini challenges right'},test:()=>S.stats.quizRight>=10},
+ {id:'mem1',ic:'🧠',xp:30,t:{es:'Buena memoria',en:'Good memory'},d:{es:'Gana una partida de Memoria',en:'Win a Memory game'},test:()=>S.stats.mem>=1},
+ {id:'memHard',ic:'🐘',xp:80,t:{es:'Memoria de elefante',en:'Elephant memory'},d:{es:'Gana Memoria en nivel difícil',en:'Win Memory on hard'},test:()=>S.stats.memHard>=1},
+ {id:'hang1',ic:'🔤',xp:30,t:{es:'Descifrador',en:'Decoder'},d:{es:'Gana una partida de Ahorcado',en:'Win a Hangman game'},test:()=>S.stats.hang>=1},
+ {id:'hang5',ic:'🔠',xp:70,t:{es:'Maestro de palabras',en:'Word master'},d:{es:'Gana 5 partidas de Ahorcado',en:'Win 5 Hangman games'},test:()=>S.stats.hang>=5},
+ {id:'mill5',ic:'💵',xp:40,t:{es:'Primer escalón',en:'First milestone'},d:{es:'Supera la pregunta 5 del concurso',en:'Pass question 5 of the quiz show'},test:()=>S.stats.millBest>=5},
+ {id:'mill10',ic:'💰',xp:80,t:{es:'Gran concursante',en:'Great contestant'},d:{es:'Supera la pregunta 10 del concurso',en:'Pass question 10 of the quiz show'},test:()=>S.stats.millBest>=10},
+ {id:'mill15',ic:'👑',xp:250,t:{es:'¡Millonario en conocimiento!',en:'Millionaire of knowledge!'},d:{es:'Gana el millón en el concurso',en:'Win the million in the quiz show'},test:()=>S.stats.millBest>=15},
+ {id:'flash',ic:'⚡',xp:50,t:{es:'Rayo veloz',en:'Lightning fast'},d:{es:'Logra 10 puntos en el Quiz relámpago',en:'Score 10 in the Lightning Quiz'},test:()=>S.stats.flashBest>=10},
+ {id:'writer',ic:'✒️',xp:30,t:{es:'Escritor',en:'Writer'},d:{es:'Guarda un documento',en:'Save a document'},test:()=>S.docs.length>=1},
+ {id:'sheet',ic:'🧮',xp:30,t:{es:'Contador fiel',en:'Faithful accountant'},d:{es:'Usa una fórmula en la hoja de cálculo',en:'Use a formula in the spreadsheet'},test:()=>S.stats.formula>=1},
+ {id:'presenter',ic:'🎞️',xp:40,t:{es:'Predicador',en:'Preacher'},d:{es:'Presenta una presentación de 3 o más diapositivas',en:'Present a deck of 3 or more slides'},test:()=>S.stats.presented>=1},
+ {id:'artist',ic:'🎨',xp:30,t:{es:'Artista',en:'Artist'},d:{es:'Guarda un dibujo',en:'Save a drawing'},test:()=>S.draws.length>=1},
+ {id:'decorator',ic:'🖼️',xp:15,t:{es:'Decorador',en:'Decorator'},d:{es:'Cambia el fondo de pantalla',en:'Change the wallpaper'},test:()=>false},
+ {id:'typo',ic:'🔡',xp:15,t:{es:'Tipógrafo',en:'Typographer'},d:{es:'Cambia el tipo de fuente',en:'Change the font'},test:()=>false},
+ {id:'bilingual',ic:'🌐',xp:15,t:{es:'Bilingüe',en:'Bilingual'},d:{es:'Cambia el idioma del sistema',en:'Change the system language'},test:()=>false},
+ {id:'streak3',ic:'📅',xp:60,t:{es:'Constancia',en:'Consistency'},d:{es:'Entra 3 días seguidos',en:'Sign in 3 days in a row'},test:()=>S.streak.n>=3},
+ {id:'lv5',ic:'⭐',xp:0,t:{es:'Nivel 5',en:'Level 5'},d:{es:'Alcanza el nivel 5',en:'Reach level 5'},test:()=>lvOf(S.xp)>=4},
+ {id:'lv12',ic:'🌟',xp:0,t:{es:'Nivel máximo',en:'Max level'},d:{es:'Alcanza el nivel 12',en:'Reach level 12'},test:()=>lvOf(S.xp)>=11}
+];
+
+function gain(n,ev){
+  if(!n)return;
+  const before=lvOf(S.xp); S.xp+=n; save(); updTray(); renderWidget();
+  const x=ev&&ev.clientX?ev.clientX:innerWidth-160, y=ev&&ev.clientY?ev.clientY:innerHeight-80;
+  const f=h('div',{className:'xpFloat',style:`left:${x-20}px;top:${y-20}px`},'+'+n+' XP'); document.body.append(f); setTimeout(()=>f.remove(),1300);
+  beep('xp');
+  const after=lvOf(S.xp);
+  if(after>before){for(let l=before+1;l<=after;l++)S.lvCerts[l]=new Date().toISOString();save();setTimeout(()=>levelModal(after),400);}
+  checkAch();
+}
+function unlock(id){
+  if(S.ach[id])return; const a=ACH.find(x=>x.id===id); if(!a)return;
+  S.ach[id]=new Date().toISOString(); save();
+  beep('ach');
+  toast(a.ic,t('unlocked'),tl(a.t),()=>downloadCert({type:'ach',a}));
+  if(a.xp)setTimeout(()=>gain(a.xp),300);
+  langHooks.forEach(f=>{});document.dispatchEvent(new Event('achchange'));
+}
+function checkAch(){ACH.forEach(a=>{if(!S.ach[a.id]&&a.test())unlock(a.id);});}
+
+/* ---------------- notificaciones y modales ---------------- */
+function toast(ic,title,msg,certFn){
+  const el=h('div',{className:'toast bevel'},h('div',{className:'ic'},ic),h('div',{},h('b',{},title),h('div',{},msg),
+     certFn?h('button',{className:'btn sm',style:'margin-top:4px',on:{click:certFn}},'📜 '+t('getCert')):null));
+  $('#toasts').append(el); setTimeout(()=>{el.style.transition='opacity .5s';el.style.opacity=0;setTimeout(()=>el.remove(),500);},5200);
+}
+function confetti(){const cols=['#7b2d26','#c99a2e','#5b6b3a','#3f5f63','#a4501f','#f3e7c9'];for(let i=0;i<60;i++){const c=h('div',{className:'confetti',style:`left:${Math.random()*100}vw;background:${pick(cols)};animation-duration:${1.8+Math.random()*1.8}s;animation-delay:${Math.random()*.5}s`});document.body.append(c);setTimeout(()=>c.remove(),4500);}}
+function modal(content){const m=$('#modal');m.innerHTML='';m.append(content);m.classList.remove('hidden');}
+function closeModal(){$('#modal').classList.add('hidden');}
+function levelModal(l){
+  beep('level'); confetti();
+  modal(h('div',{className:'box bevel'},
+    h('div',{className:'tbar',style:'background:linear-gradient(90deg,var(--title1),var(--title2));color:#fff4dc;padding:6px 10px;text-align:left'},'☀ '+t('levelUp')),
+    h('div',{className:'bd'},h('div',{className:'seal'},'🏆'),h('h2',{},t('level')+' '+(l+1)),h('h3',{style:'color:var(--wine)'},lvTitle(l)),
+      h('div',{style:'display:flex;gap:8px;justify-content:center;margin-top:12px'},
+        h('button',{className:'btn prim',on:{click:()=>downloadCert({type:'lv',l})}},'📜 '+t('getCert')),
+        h('button',{className:'btn',on:{click:closeModal}},t('close'))))));
+}
+
+/* ---------------- certificados (PNG en canvas) ---------------- */
+function downloadCert(o){
+  const W=1600,H=1130,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const g=x.createRadialGradient(W/2,H/2,100,W/2,H/2,900);g.addColorStop(0,'#fbf3dc');g.addColorStop(1,'#e2cc98');x.fillStyle=g;x.fillRect(0,0,W,H);
+  for(let i=0;i<5000;i++){x.fillStyle=`rgba(110,80,40,${Math.random()*.06})`;x.fillRect(Math.random()*W,Math.random()*H,2,2);}
+  x.strokeStyle='#7b2d26';x.lineWidth=18;x.strokeRect(40,40,W-80,H-80);
+  x.strokeStyle='#c99a2e';x.lineWidth=5;x.strokeRect(72,72,W-144,H-144);
+  x.setLineDash([2,10]);x.lineWidth=3;x.strokeStyle='#7b2d26';x.strokeRect(90,90,W-180,H-180);x.setLineDash([]);
+  // esquinas ornamentales
+  [[110,110,1,1],[W-110,110,-1,1],[110,H-110,1,-1],[W-110,H-110,-1,-1]].forEach(([cx,cy,sx,sy])=>{x.save();x.translate(cx,cy);x.scale(sx,sy);x.strokeStyle='#a4501f';x.lineWidth=4;
+    for(let r=20;r<=80;r+=20){x.beginPath();x.arc(0,0,r,0,Math.PI/2);x.stroke();}x.fillStyle='#c99a2e';x.beginPath();x.arc(0,0,12,0,Math.PI*2);x.fill();x.restore();});
+  x.textAlign='center';x.fillStyle='#7b2d26';
+  const ff='Georgia, "Times New Roman", serif';
+  x.font=`bold 30px ${ff}`;x.fillText('☀  '+tl(OS_NAME).toUpperCase()+'  ☀',W/2,175);
+  x.font=`bold 74px ${ff}`;x.fillText(o.type==='lv'?t('certLevel'):t('certOf'),W/2,280);
+  x.strokeStyle='#c99a2e';x.lineWidth=3;x.beginPath();x.moveTo(W/2-380,315);x.lineTo(W/2+380,315);x.stroke();
+  x.fillStyle='#3b2a1a';x.font=`italic 36px ${ff}`;x.fillText(t('grantedTo'),W/2,385);
+  x.fillStyle='#5a1f1a';x.font=`bold 120px ${ff}`;x.fillText('Ethan',W/2,515);
+  x.fillStyle='#3b2a1a';x.font=`italic 34px ${ff}`;x.fillText(t('forAch'),W/2,585);
+  let title,desc,ic;
+  if(o.type==='lv'){title=t('level')+' '+(o.l+1)+' — '+lvTitle(o.l);desc=(L()==='es'?'Con ':'With ')+LV_XP[o.l]+' XP';ic='🏆';}
+  else{title=tl(o.a.t);desc=tl(o.a.d);ic=o.a.ic;}
+  x.fillStyle='#7b2d26';x.font=`bold 58px ${ff}`;x.fillText(title,W/2,670,W-300);
+  x.fillStyle='#4a3826';x.font=`32px ${ff}`;x.fillText(desc,W/2,725,W-300);
+  // sello
+  x.save();x.translate(W-330,H-260);x.fillStyle='#7b2d26';for(let i=0;i<24;i++){x.rotate(Math.PI/12);x.beginPath();x.moveTo(0,-118);x.lineTo(14,-96);x.lineTo(-14,-96);x.fill();}
+  x.beginPath();x.arc(0,0,100,0,Math.PI*2);x.fill();x.strokeStyle='#c99a2e';x.lineWidth=5;x.beginPath();x.arc(0,0,84,0,Math.PI*2);x.stroke();
+  x.fillStyle='#f3e7c9';x.font=`bold 64px ${ff}`;x.textAlign='center';x.fillText('28',0,10);x.font=`bold 20px ${ff}`;x.fillText(L()==='es'?'CREENCIAS':'BELIEFS',0,45);x.restore();
+  x.font='90px serif';x.fillText(ic,330,H-215);
+  const d=new Date(o.type==='lv'?(S.lvCerts[o.l]||Date.now()):(S.ach[o.a.id]||Date.now()));
+  x.fillStyle='#3b2a1a';x.font=`28px ${ff}`;x.textAlign='center';
+  x.beginPath();x.strokeStyle='#3b2a1a';x.lineWidth=2;x.moveTo(W/2-230,H-215);x.lineTo(W/2+230,H-215);x.stroke();
+  x.fillText(t('dateL')+': '+d.toLocaleDateString(L()==='es'?'es-ES':'en-US',{year:'numeric',month:'long',day:'numeric'}),W/2,H-180);
+  x.font=`italic 24px ${ff}`;x.fillText(t('sign'),W/2,H-140);
+  c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(L()==='es'?'certificado-':'certificate-')+(o.type==='lv'?(L()==='es'?'nivel-':'level-')+(o.l+1):o.a.id)+'.png';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);});
+  beep('ok');
+}
+
+/* ---------------- descargas genéricas ---------------- */
+function dl(name,data,type='text/plain'){const b=data instanceof Blob?data:new Blob([data],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);}
+
+/* =====================================================================
+   GESTOR DE VENTANAS
+   ===================================================================== */
+const APPS={}; // id -> {ic,name(key),cat,w,h,open(body,win)}
+const WINS=[]; let zTop=100, winSeq=0;
+function regApp(id,def){APPS[id]=def;}
+function openApp(id,arg){
+  const A=APPS[id]; if(!A)return;
+  if(A.single){const w=WINS.find(w=>w.app===id); if(w){focusWin(w); if(w.min)restore(w); if(A.onArg&&arg)A.onArg(w,arg); return w;}}
+  beep('open');
+  const W=Math.min(A.w||720,innerWidth-20), H=Math.min(A.h||500,innerHeight-60);
+  const off=(winSeq++%8)*26;
+  const el=h('div',{className:'win bevel opening',style:`left:${Math.max(4,(innerWidth-W)/2-120+off)}px;top:${Math.max(4,(innerHeight-44-H)/2-40+off)}px;width:${W}px;height:${H}px`});
+  const tt=h('span',{className:'tt'});
+  const bMin=h('button',{className:'btn wb',title:'_'},'_'), bMax=h('button',{className:'btn wb'},'□'), bX=h('button',{className:'btn wb'},'✕');
+  const bar=h('div',{className:'tbar'},h('span',{},A.ic),tt,bMin,bMax,bX);
+  const body=h('div',{className:'wbody'}), grip=h('div',{className:'grip'});
+  el.append(bar,body,grip); $('#winLayer').append(el);
+  const w={id:'w'+winSeq,app:id,el,body,min:false,hooks:[],setTitle:s=>{tt.textContent=s;w.title=s;renderTasks();},close:()=>closeWin(w)};
+  w.setTitle(t(A.name)); WINS.push(w);
+  bX.onclick=e=>{e.stopPropagation();closeWin(w);}; bMin.onclick=e=>{e.stopPropagation();minimize(w);}; bMax.onclick=e=>{e.stopPropagation();el.classList.toggle('max');w.onResize&&w.onResize();};
+  bar.ondblclick=()=>{el.classList.toggle('max');w.onResize&&w.onResize();};
+  el.addEventListener('pointerdown',()=>focusWin(w),true);
+  dragify(bar,el,w); resizify(grip,el,w);
+  if(innerWidth<700)el.classList.add('max');
+  setTimeout(()=>el.classList.remove('opening'),200);
+  focusWin(w); A.open(body,w,arg); applyI18n(el);
+  const hk=()=>{if(!A.keepTitle)w.setTitle(w.customTitle||t(A.name));applyI18n(el);w.onLang&&w.onLang();};
+  langHooks.add(hk); w.hooks.push(()=>langHooks.delete(hk));
+  renderTasks(); return w;
+}
+function closeWin(w){beep('close');w.onClose&&w.onClose();w.hooks.forEach(f=>f());w.el.remove();WINS.splice(WINS.indexOf(w),1);renderTasks();}
+function focusWin(w){WINS.forEach(x=>x.el.classList.remove('active'));w.el.classList.add('active');w.el.style.zIndex=++zTop;renderTasks();}
+function minimize(w){w.min=true;w.el.classList.add('min');w.el.classList.remove('active');renderTasks();}
+function restore(w){w.min=false;w.el.classList.remove('min');focusWin(w);}
+function dragify(handle,el,w){
+  handle.addEventListener('pointerdown',e=>{
+    if(e.target.closest('button')||el.classList.contains('max'))return;
+    const sx=e.clientX,sy=e.clientY,ox=el.offsetLeft,oy=el.offsetTop; handle.setPointerCapture(e.pointerId);
+    const mv=ev=>{el.style.left=Math.min(innerWidth-60,Math.max(-el.offsetWidth+80,ox+ev.clientX-sx))+'px';el.style.top=Math.min(innerHeight-80,Math.max(0,oy+ev.clientY-sy))+'px';};
+    const up=()=>{handle.removeEventListener('pointermove',mv);handle.removeEventListener('pointerup',up);};
+    handle.addEventListener('pointermove',mv);handle.addEventListener('pointerup',up);
+  });
+}
+function resizify(g,el,w){
+  g.addEventListener('pointerdown',e=>{
+    e.stopPropagation();const sx=e.clientX,sy=e.clientY,ow=el.offsetWidth,oh=el.offsetHeight;g.setPointerCapture(e.pointerId);
+    const mv=ev=>{el.style.width=Math.max(260,ow+ev.clientX-sx)+'px';el.style.height=Math.max(160,oh+ev.clientY-sy)+'px';w.onResize&&w.onResize();};
+    const up=()=>{g.removeEventListener('pointermove',mv);g.removeEventListener('pointerup',up);};
+    g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up);
+  });
+}
+function renderTasks(){
+  const box=$('#tasks');box.innerHTML='';
+  WINS.forEach(w=>{const act=w.el.classList.contains('active')&&!w.min;
+    box.append(h('button',{className:'btn'+(act?' on':''),on:{click:()=>{if(w.min)restore(w);else if(act)minimize(w);else focusWin(w);}}},APPS[w.app].ic+' '+w.title));});
+}
+
+/* =====================================================================
+   ESCRITORIO, BARRA DE TAREAS, MENÚ INICIO
+   ===================================================================== */
+const DESK_ORDER=['beliefs','writer','sheet','slides','paint','memory','hangman','millionaire','flash','achievements','files','calc','settings','about'];
+const MENU_GROUPS=[['apps',['beliefs','achievements','files']],['office',['writer','sheet','slides','paint','calc']],['games',['memory','hangman','millionaire','flash']],['system',['settings','about']]];
+function renderDesktop(){
+  const box=$('#icons');box.innerHTML='';
+  DESK_ORDER.forEach(id=>{const A=APPS[id];if(!A)return;
+    const d=h('div',{className:'dicon',tabIndex:0},h('span',{className:'ic'},A.ic),h('span',{},t(A.name)));
+    d.onclick=e=>{$$('.dicon').forEach(x=>x.classList.remove('sel'));d.classList.add('sel');if(e.pointerType==='touch'||matchMedia('(pointer:coarse)').matches)openApp(id);};
+    d.ondblclick=()=>openApp(id); d.onkeydown=e=>{if(e.key==='Enter')openApp(id);};
+    box.append(d);});
+  renderWidget();
+}
+function dayBelief(){const d=new Date();const n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);return BELIEFS[n%28];}
+function renderWidget(){
+  const w=$('#widget'); if(!w)return; const b=dayBelief(); const l=lvOf(S.xp);
+  w.innerHTML='';
+  w.append(h('div',{className:'tb'},'☀ '+t('beliefOfDay')),
+    h('div',{className:'bd'},
+      h('div',{className:'big'},b.icon+' '+b.n+'. '+tl(b.t)),
+      h('div',{style:'font-size:.9em;line-height:1.35'},tl(b.s).split('. ')[0]+'.'),
+      h('div',{style:'margin-top:6px'},h('button',{className:'btn sm',on:{click:()=>openApp('beliefs',b.n)}},'📖 '+t('open'))),
+      h('div',{className:'lvlRing'},h('div',{style:'font-size:30px'},'🏆'),
+        h('div',{style:'flex:1'},h('div',{},h('b',{},t('level')+' '+(l+1)),' · '+lvTitle(l)),
+          h('div',{className:'xpbar',style:'margin:4px 0'},h('i',{style:`width:${lvProgress()*100}%`})),
+          h('small',{},S.xp+' XP · '+readCount()+'/28 '+t('studied'))))));
+}
+function updTray(){
+  const l=lvOf(S.xp);$('#trayLvN').textContent=l+1;$('#trayXp').style.width=lvProgress()*100+'%';
+  $('#trayLv').title=t('level')+' '+(l+1)+' · '+lvTitle(l)+' · '+S.xp+' XP';
+  $('#traySnd').textContent=S.set.sound?'🔊':'🔇';$('#trayLang').textContent=L()==='es'?'ES':'EN';
+}
+function renderStart(){
+  const m=$('#startMenu');m.innerHTML='';const l=lvOf(S.xp);
+  const q=h('input',{type:'text',placeholder:t('search'),style:'margin:6px;width:calc(100% - 12px)'});
+  const list=h('div',{className:'list'});
+  const draw=()=>{list.innerHTML='';const s=q.value.trim().toLowerCase();
+    MENU_GROUPS.forEach(([g,ids])=>{const items=ids.filter(id=>APPS[id]&&(!s||t(APPS[id].name).toLowerCase().includes(s)));if(!items.length)return;
+      list.append(h('div',{className:'sect'},t(g)));
+      items.forEach(id=>list.append(h('div',{className:'item',on:{click:()=>{toggleStart(false);openApp(id);}}},h('span',{className:'ic'},APPS[id].ic),t(APPS[id].name))));});
+    if(s){BELIEFS.filter(b=>tl(b.t).toLowerCase().includes(s)).forEach(b=>list.append(h('div',{className:'item',on:{click:()=>{toggleStart(false);openApp('beliefs',b.n);}}},h('span',{className:'ic'},b.icon),b.n+'. '+tl(b.t))));}
+  };
+  q.oninput=draw; draw();
+  m.append(h('div',{className:'side'},tl(OS_NAME).toUpperCase()),
+    h('div',{className:'main'},
+      h('div',{className:'user'},h('div',{className:'avatar'},'🧒'),h('div',{},h('b',{},'Ethan'),h('div',{style:'font-size:.85em'},t('level')+' '+(l+1)+' · '+lvTitle(l)),h('div',{className:'xpbar',style:'width:160px;margin-top:3px'},h('i',{style:`width:${lvProgress()*100}%`})))),
+      q,list,
+      h('div',{className:'foot'},h('button',{className:'btn',on:{click:()=>{toggleStart(false);openApp('settings');}}},'⚙️ '+t('settings')),
+        h('button',{className:'btn prim',style:'margin-left:auto',on:{click:logout}},'⏻ '+t('logout')))));
+  m._q=q;
+}
+function toggleStart(force){const m=$('#startMenu');const show=force!==undefined?force:m.classList.contains('hidden');if(show){renderStart();m.classList.remove('hidden');beep('click');setTimeout(()=>m._q&&m._q.focus(),50);}else m.classList.add('hidden');$('#startBtn').classList.toggle('on',show);}
+
+/* ---------------- fondos y fuentes ---------------- */
+const WALLS={
+ sunset:{es:'Atardecer de sábado',en:'Sabbath sunset',css:'radial-gradient(circle at 50% 78%,#ffe39a 0 6%,#f2b45a 7%,transparent 22%),linear-gradient(180deg,#3a2a4a 0%,#7b2d26 38%,#c46a2b 62%,#e8b04a 74%,#5b6b3a 74.5%,#2f3a1d 100%)'},
+ parch:{es:'Pergamino',en:'Parchment',css:'radial-gradient(ellipse at center,#f6ecd2 0%,#e2cc98 60%,#a98a55 100%)'},
+ damask:{es:'Damasco oliva',en:'Olive damask',css:'radial-gradient(circle at 25% 25%,#7d8a4c 0 10%,transparent 11%),radial-gradient(circle at 75% 75%,#7d8a4c 0 10%,transparent 11%),radial-gradient(circle at 75% 25%,#4a5730 0 4%,transparent 5%),radial-gradient(circle at 25% 75%,#4a5730 0 4%,transparent 5%),#5b6b3a',size:'60px 60px'},
+ night:{es:'Noche estrellada',en:'Starry night',css:'radial-gradient(1.5px 1.5px at 20% 30%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 70% 20%,#fff 50%,transparent),radial-gradient(1px 1px at 40% 70%,#fff 50%,transparent),radial-gradient(2px 2px at 85% 60%,#ffe39a 50%,transparent),radial-gradient(1px 1px at 10% 85%,#fff 50%,transparent),radial-gradient(ellipse at 50% 110%,#3f5f63,#1b2a33 60%,#0e161c)',size:'cover'},
+ tiles:{es:'Azulejo clásico',en:'Classic tile',css:'conic-gradient(#3f5f63 25%,#4c7276 0 50%,#3f5f63 0 75%,#4c7276 0)',size:'40px 40px'},
+ rays:{es:'Rayos sepia',en:'Sepia rays',css:'repeating-conic-gradient(from 0deg at 50% 100%,#b98a4e 0 6deg,#a4501f 6deg 12deg)'},
+ rainbow:{es:'Tierra Nueva',en:'New Earth',css:'radial-gradient(circle at 50% 100%,transparent 0 30%,#a0302a 30% 34%,#c46a2b 34% 38%,#c99a2e 38% 42%,#5b6b3a 42% 46%,#3f5f63 46% 50%,#6a4a6b 50% 54%,transparent 54%),linear-gradient(#e7dcc0,#c9d6c0)'},
+ stripes:{es:'Rayas antiguas',en:'Vintage stripes',css:'repeating-linear-gradient(45deg,#e9d8b0 0 22px,#dcc594 22px 44px)'},
+ color:{es:'Color sólido',en:'Solid color',css:''},
+ img:{es:'Imagen propia',en:'Own image',css:''}
+};
+const FONTS=[['Georgia (clásica)','Georgia, "Times New Roman", serif'],['Palatino','"Palatino Linotype","Book Antiqua",Palatino,serif'],['Máquina de escribir / Typewriter','"Courier New",Courier,monospace'],
+ ['Times','"Times New Roman",Times,serif'],['Trebuchet','"Trebuchet MS",Tahoma,sans-serif'],['Verdana','Verdana,Geneva,sans-serif'],['Tahoma (98)','Tahoma,"MS Sans Serif",sans-serif'],
+ ['Comic','"Comic Sans MS","Comic Neue","Chalkboard SE",cursive'],['Terminal','"Lucida Console",Monaco,monospace'],['Garamond','Garamond,"EB Garamond","Hoefler Text",serif']];
+function applyLook(){
+  const w=$('#wall'),k=S.set.wall,W=WALLS[k]||WALLS.sunset;
+  w.style.backgroundSize=W.size||'cover';w.style.backgroundRepeat=W.size&&W.size!=='cover'?'repeat':'no-repeat';
+  if(k==='color')w.style.background=S.set.color;
+  else if(k==='img'&&S.set.img){w.style.background=`url(${S.set.img}) center/cover no-repeat`;}
+  else{w.style.background=W.css;w.style.backgroundSize=W.size||'cover';}
+  document.documentElement.style.setProperty('--font',FONTS[S.set.font]?FONTS[S.set.font][1]:FONTS[0][1]);
+  document.documentElement.style.setProperty('--fs',S.set.fs+'px');
+}
+
+/* ---------------- inicio de sesión ---------------- */
+function tickClock(){const d=new Date();const loc=L()==='es'?'es-ES':'en-US';
+  $('#clock').textContent=d.toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit'});$('#clock').title=d.toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('#loginClock').innerHTML=esc(d.toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit'}))+'<small>'+esc(d.toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long'}))+'</small>';}
+function doLogin(){
+  const u=$('#lgUser').value.trim().toLowerCase(),p=$('#lgPass').value;
+  if(u===USER&&p===PASS){beep('ok');$('#lgErr').textContent='';$('#lgPass').value='';enterDesktop();}
+  else{beep('bad');$('#lgErr').textContent=t('badLogin');const c=$('#loginCard');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');}
+}
+function enterDesktop(){
+  $('#login').classList.add('hidden');$('#desktop').classList.remove('hidden');$('#taskbar').classList.remove('hidden');
+  applyLook();renderDesktop();updTray();
+  // racha diaria
+  const today=new Date().toDateString(); if(S.streak.last!==today){const y=new Date(Date.now()-864e5).toDateString();S.streak.n=S.streak.last===y?S.streak.n+1:1;S.streak.last=today;save();if(Object.keys(S.ach).length)setTimeout(()=>gain(10),900);}
+  window.OS_READY=true;
+  setTimeout(()=>{toast('☀',t('hello')+', Ethan!',t('level')+' '+(lvOf(S.xp)+1)+' · '+lvTitle(lvOf(S.xp)));checkAch();},600);
+}
+function logout(){toggleStart(false);[...WINS].forEach(w=>closeWin(w));window.OS_READY=false;$('#desktop').classList.add('hidden');$('#taskbar').classList.add('hidden');$('#login').classList.remove('hidden');$('#lgUser').focus();}
+
+function bindShell(){
+  $('#lgGo').onclick=doLogin;['#lgUser','#lgPass'].forEach(s=>$(s).onkeydown=e=>{if(e.key==='Enter')doLogin();});
+  $('#lgEs').onclick=()=>setLang('es');$('#lgEn').onclick=()=>setLang('en');
+  $('#startBtn').onclick=e=>{e.stopPropagation();toggleStart();};
+  document.addEventListener('pointerdown',e=>{if(!e.target.closest('#startMenu,#startBtn'))toggleStart(false);if(!e.target.closest('#ctx'))$('#ctx').classList.add('hidden');});
+  $('#trayLang').onclick=()=>setLang(L()==='es'?'en':'es');
+  $('#traySnd').onclick=()=>{S.set.sound=!S.set.sound;save();updTray();beep('click');};
+  $('#trayLv').onclick=()=>openApp('achievements');
+  $('#wall').addEventListener('contextmenu',e=>{e.preventDefault();const c=$('#ctx');c.innerHTML='';
+    [['🖼️ '+t('ctxWall'),()=>openApp('settings')],['🔃 '+t('ctxArrange'),renderDesktop],['⚙️ '+t('ctxSettings'),()=>openApp('settings')],['🏆 '+t('achievements'),()=>openApp('achievements')]]
+     .forEach(([s,f])=>c.append(h('div',{on:{click:()=>{c.classList.add('hidden');f();}}},s)));
+    c.style.left=Math.min(e.clientX,innerWidth-210)+'px';c.style.top=Math.min(e.clientY,innerHeight-180)+'px';c.classList.remove('hidden');});
+  $('#wall').onclick=()=>$$('.dicon').forEach(x=>x.classList.remove('sel'));
+  $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggleStart(false);closeModal();}});
+  window.addEventListener('resize',()=>WINS.forEach(w=>w.onResize&&w.onResize()));
+}
+/* =====================================================================
+   APP: LAS 28 CREENCIAS
+   ===================================================================== */
+regApp('beliefs',{ic:'📖',name:'beliefs',w:900,h:600,single:true,
+ onArg:(w,n)=>w.show(n),
+ open(body,w,arg){
+  let cur=arg||1;
+  const lst=h('div',{className:'lst'}), det=h('div',{className:'det'});
+  body.append(h('div',{className:'bel'},lst,det));
+  function drawList(){
+    lst.innerHTML='';
+    Object.keys(CATS).forEach(c=>{
+      lst.append(h('div',{className:'cat',style:'background:'+CATS[c].color},(catDone(c)?'🎖️ ':'')+tl(CATS[c])));
+      BELIEFS.filter(b=>b.cat===c).forEach(b=>lst.append(h('div',{className:'it'+(b.n===cur?' on':''),on:{click:()=>show(b.n)}},
+        h('span',{},b.icon),h('span',{},b.n+'. '+tl(b.t)),h('span',{className:'chk'},S.read[b.n]?'✔':''))));
+    });
+  }
+  function drawDet(){
+    const b=BELIEFS[cur-1]; det.innerHTML='';
+    const path=h('div',{className:'path',title:t('studyPath')});
+    BELIEFS.forEach(x=>path.append(h('i',{className:(S.read[x.n]?'done ':'')+(x.n===cur?'cur':''),title:tl(x.t),on:{click:()=>show(x.n)}},x.n)));
+    const markBtn=h('button',{className:'btn '+(S.read[b.n]?'ok':'prim'),disabled:!!S.read[b.n],on:{click:e=>{S.read[b.n]=new Date().toISOString();save();gain(20,e);drawList();drawDet();}}},S.read[b.n]?t('alreadyStudied'):'✔ '+t('markStudied')+' (+20 XP)');
+    const quizBox=h('div',{});
+    const quizBtn=h('button',{className:'btn',on:{click:()=>miniQuiz(b,quizBox)}},'🎯 '+t('miniQuiz')+(S.quizOk[b.n]?' ✓':' (+10 XP)'));
+    const speak=h('button',{className:'btn',on:{click:()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(tl(b.t)+'. '+tl(b.s));u.lang=L()==='es'?'es-ES':'en-US';u.rate=.95;speechSynthesis.speak(u);}catch(e){}}}},'🔊 '+t('listen'));
+    det.append(path,
+      h('div',{className:'bnum'},b.n),
+      h('div',{},h('span',{className:'bcat',style:'background:'+CATS[b.cat].color},tl(CATS[b.cat]))),
+      h('h2',{style:'color:var(--wine);margin-top:6px'},b.icon+' '+tl(b.t)),
+      h('div',{style:'clear:both'}),
+      h('p',{className:'drop'},tl(b.s)),
+      h('p',{},h('b',{},t('keyVerse')+': '),h('span',{style:'background:#f6e3a8;padding:1px 6px'},refLang(b.kv,L()))),
+      h('div',{className:'refs'},h('b',{},t('refs')+': '),refLang(b.refs,L())),
+      h('div',{style:'display:flex;gap:6px;flex-wrap:wrap;margin:14px 0'},markBtn,quizBtn,speak,
+        h('button',{className:'btn',disabled:cur<=1,on:{click:()=>show(cur-1)}},'◀'),h('button',{className:'btn',disabled:cur>=28,on:{click:()=>show(cur+1)}},'▶')),
+      quizBox,
+      h('p',{style:'font-size:.82em;color:var(--ink2);margin-top:18px'},'🔗 ',h('a',{href:'https://www.adventist.org/beliefs/',target:'_blank',rel:'noopener'},t('official'))));
+  }
+  function miniQuiz(b,box){
+    const refsOf=x=>x.refs.split(';').map(s=>s.trim()).filter(s=>/^[1-3]?\s?[A-Z]/.test(s));
+    const good=pick(refsOf(b));
+    const others=shuffle(BELIEFS.filter(x=>x.n!==b.n)).map(x=>pick(refsOf(x))).filter(r=>r&&!b.refs.includes(r)).slice(0,3);
+    const opts=shuffle([good,...others]);
+    box.innerHTML='';box.className='card sunken';
+    box.append(h('b',{},t('whichRef')));
+    opts.forEach(o=>{const btn=h('button',{className:'btn qopt',on:{click:e=>{
+      $$('.qopt',box).forEach(x=>x.disabled=true);
+      if(o===good){btn.classList.add('good');beep('ok');S.stats.quizRight++;if(!S.quizOk[b.n]){S.quizOk[b.n]=1;gain(10,e);}save();checkAch();}
+      else{btn.classList.add('bad');beep('bad');$$('.qopt',box).find(x=>x.textContent===refLang(good,L())).classList.add('good');}
+      box.append(h('div',{style:'margin-top:6px'},o===good?'✅ '+t('correct'):'❌ '+t('wrong')));
+    }}},refLang(o,L()));box.append(btn);});
+  }
+  function show(n){cur=Math.max(1,Math.min(28,n));drawList();drawDet();det.scrollTop=0;}
+  w.show=show; w.onLang=()=>show(cur); show(cur);
+ }});
+
+/* =====================================================================
+   APP: PROCESADOR DE TEXTO
+   ===================================================================== */
+regApp('writer',{ic:'📝',name:'writer',w:900,h:620,
+ open(body,w,arg){
+  let docId=null;
+  const page=h('div',{className:'wpPage',contentEditable:true,spellcheck:true});
+  const title=h('input',{type:'text',style:'width:180px','data-ph':'docTitle'});
+  const cmd=(c,v=null)=>{page.focus();document.execCommand(c,false,v);upd();};
+  const B=(lab,c,v,ti)=>h('button',{className:'btn sm',title:ti||c,on:{mousedown:e=>e.preventDefault(),click:()=>cmd(c,v)}},lab);
+  const fontSel=h('select',{on:{change:()=>cmd('fontName',fontSel.value)}},...FONTS.map(f=>h('option',{value:f[1]},f[0])));
+  const sizeSel=h('select',{on:{change:()=>cmd('fontSize',sizeSel.value)}},...[['1','8'],['2','10'],['3','12'],['4','14'],['5','18'],['6','24'],['7','36']].map(([v,l])=>h('option',{value:v,selected:v==='3'},l)));
+  const col=h('input',{type:'color',value:'#7b2d26',title:'Color',on:{input:()=>cmd('foreColor',col.value)}});
+  const hil=h('input',{type:'color',value:'#f6e3a8',title:'Resaltar',on:{input:()=>cmd('hiliteColor',hil.value)}});
+  const blk=h('select',{on:{change:()=>{cmd('formatBlock',blk.value);}}},...[['P','¶ Normal'],['H1','Título 1'],['H2','Título 2'],['H3','Título 3'],['BLOCKQUOTE','❝ Cita']].map(([v,l])=>h('option',{value:v},l)));
+  const belSel=h('select',{on:{change:()=>{const b=BELIEFS[+belSel.value-1];if(b){page.focus();document.execCommand('insertHTML',false,`<h2>${b.icon} ${b.n}. ${esc(tl(b.t))}</h2><p>${esc(tl(b.s))}</p><p><i>${esc(refLang(b.refs,L()))}</i></p><p><br></p>`);upd();}belSel.value='';}}});
+  const openSel=h('select',{on:{change:()=>{const d=S.docs.find(x=>x.id===openSel.value);if(d)load(d);openSel.value='';}}});
+  function fillSels(){
+    belSel.innerHTML='';belSel.append(h('option',{value:''},t('insertBelief')),...BELIEFS.map(b=>h('option',{value:b.n},b.n+'. '+tl(b.t))));
+    openSel.innerHTML='';openSel.append(h('option',{value:''},t('openSaved')),...S.docs.map(d=>h('option',{value:d.id},d.title)));
+  }
+  const stat=h('div',{className:'status'});
+  function upd(){const tx=page.innerText.trim();stat.textContent=(tx?tx.split(/\s+/).length:0)+' '+t('words')+' · '+tx.length+' '+t('chars')+(docId?' · 💾 '+t('saved'):'');}
+  function load(d){docId=d.id;title.value=d.title;page.innerHTML=d.html;w.customTitle=d.title+' — '+t('writer');w.setTitle(w.customTitle);upd();}
+  function doSave(e){
+    const ttl=title.value.trim()||t('untitled'); let d=S.docs.find(x=>x.id===docId);
+    const first=!d; if(!d){d={id:'d'+Date.now()};S.docs.push(d);docId=d.id;}
+    d.title=ttl;d.html=page.innerHTML;d.at=Date.now();save();fillSels();upd();beep('ok');
+    if(first)gain(15,e); checkAch(); w.customTitle=ttl+' — '+t('writer');w.setTitle(w.customTitle);
+  }
+  const wrap=name=>`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(name)}</title></head><body style="font-family:Georgia,serif;max-width:780px;margin:40px auto;line-height:1.5">${page.innerHTML}</body></html>`;
+  const tb=h('div',{className:'toolbar'},
+    h('button',{className:'btn sm',on:{click:()=>{docId=null;title.value='';page.innerHTML='<p><br></p>';w.customTitle=null;w.setTitle(t('writer'));upd();}}},'📄 ',h('span',{'data-i':'newDoc'})),
+    h('button',{className:'btn sm',on:{click:doSave}},'💾 ',h('span',{'data-i':'save'})),openSel,title,
+    h('button',{className:'btn sm',on:{click:()=>dl((title.value||'documento')+'.doc','﻿'+wrap(title.value),'application/msword')}},'⬇ ',h('span',{'data-i':'exportDoc'})),
+    h('button',{className:'btn sm',on:{click:()=>dl((title.value||'documento')+'.html',wrap(title.value),'text/html')}},'⬇ ',h('span',{'data-i':'exportHtml'})),
+    h('button',{className:'btn sm',on:{click:()=>{const win=window.open('','_blank');if(win){win.document.write(wrap(title.value));win.document.close();win.print();}}}},'🖨 ',h('span',{'data-i':'print'})));
+  const tb2=h('div',{className:'toolbar',style:'top:42px'},blk,fontSel,sizeSel,
+    B(h('b',{},'B'),'bold'),B(h('i',{},'I'),'italic'),B(h('u',{},'U'),'underline'),B(h('s',{},'S'),'strikeThrough'),col,hil,h('span',{className:'sep'}),
+    B('⯇≡','justifyLeft'),B('≡','justifyCenter'),B('≡⯈','justifyRight'),B('☰','justifyFull'),h('span',{className:'sep'}),
+    B('• —','insertUnorderedList'),B('1.','insertOrderedList'),B('⇥','indent'),B('⇤','outdent'),h('span',{className:'sep'}),
+    h('button',{className:'btn sm',on:{mousedown:e=>e.preventDefault(),click:()=>cmd('insertHTML','<table><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></table><p><br></p>')}},'▦ ',h('span',{'data-i':'table'})),
+    h('button',{className:'btn sm',on:{mousedown:e=>e.preventDefault(),click:()=>cmd('insertText',new Date().toLocaleDateString(L()==='es'?'es-ES':'en-US',{dateStyle:'long'}))}},'📅'),
+    h('button',{className:'btn sm',on:{mousedown:e=>e.preventDefault(),click:()=>cmd('insertHorizontalRule')}},'―'),
+    B('↶','undo'),B('↷','redo'),belSel);
+  body.style.display='flex';body.style.flexDirection='column';
+  const scroller=h('div',{style:'flex:1;overflow:auto'},h('div',{className:'wpWrap'},page));
+  body.append(tb,tb2,scroller,stat);
+  tb2.style.position='static';
+  page.innerHTML=L()==='es'?'<h1>Mi estudio de las creencias</h1><p>Escribe aquí lo que aprendiste hoy. Usa <b>«Insertar creencia…»</b> para añadir el resumen de una creencia.</p><p><br></p>':'<h1>My study of the beliefs</h1><p>Write here what you learned today. Use <b>"Insert belief…"</b> to add a belief summary.</p><p><br></p>';
+  page.addEventListener('input',upd);
+  fillSels();upd(); w.onLang=()=>{fillSels();upd();};
+  if(arg){const d=S.docs.find(x=>x.id===arg);if(d)load(d);}
+ }});
+
+/* =====================================================================
+   APP: HOJA DE CÁLCULO
+   ===================================================================== */
+regApp('sheet',{ic:'📊',name:'sheet',w:920,h:560,
+ open(body,w,arg){
+  const COLS='ABCDEFGHIJKL'.split(''),ROWS=40;
+  let data={},sid=null; const inputs={};
+  const fbar=h('input',{type:'text',style:'flex:1;font-family:Verdana,sans-serif'}); const cellLbl=h('b',{style:'width:44px;text-align:center'},'A1');
+  let sel='A1';
+  const tname=h('input',{type:'text',style:'width:150px','data-ph':'docTitle'});
+  function val(ref,seen=new Set()){
+    if(seen.has(ref))return NaN; const raw=data[ref]; if(raw==null||raw==='')return 0;
+    if(String(raw).startsWith('=')){const s2=new Set(seen);s2.add(ref);return evalF(raw,s2);}
+    const n=parseFloat(String(raw).replace(',','.'));return isNaN(n)?0:n;
+  }
+  function rangeVals(a,seen){
+    const m=a.match(/^([A-L])(\d+):([A-L])(\d+)$/);
+    if(m){const c1=COLS.indexOf(m[1]),c2=COLS.indexOf(m[3]),r1=+m[2],r2=+m[4],out=[];
+      for(let c=Math.min(c1,c2);c<=Math.max(c1,c2);c++)for(let r=Math.min(r1,r2);r<=Math.max(r1,r2);r++)out.push(val(COLS[c]+r,seen));return out;}
+    if(/^[A-L]\d+$/.test(a))return [val(a,seen)];
+    const n=parseFloat(a);return isNaN(n)?[]:[n];
+  }
+  function evalF(raw,seen){
+    let e=String(raw).slice(1).toUpperCase().replace(/\s+/g,'');
+    const F={SUM:a=>a.reduce((x,y)=>x+y,0),SUMA:a=>a.reduce((x,y)=>x+y,0),AVERAGE:a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,PROMEDIO:a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,
+      MIN:a=>Math.min(...a),MAX:a=>Math.max(...a),COUNT:a=>a.length,CONTAR:a=>a.length};
+    let guard=0;
+    while(/(SUMA|SUM|AVERAGE|PROMEDIO|MIN|MAX|COUNT|CONTAR)\(([^()]*)\)/.test(e)&&guard++<50){
+      e=e.replace(/(SUMA|SUM|AVERAGE|PROMEDIO|MIN|MAX|COUNT|CONTAR)\(([^()]*)\)/,(m,f,args)=>{const vals=args.split(/[;,]/).flatMap(a=>{
+        if(/^[A-L]\d+(:[A-L]\d+)?$/.test(a)||!isNaN(parseFloat(a)))return rangeVals(a,seen); return [evalF('='+a,seen)];});return '('+F[f](vals)+')';});
+    }
+    e=e.replace(/\b([A-L])(\d+)\b/g,(m)=>'('+val(m,seen)+')');
+    if(!/^[0-9+\-*/().%eE]*$/.test(e))return NaN;
+    try{const r=Function('"use strict";return ('+e.replace(/%/g,'/100')+')')();return typeof r==='number'?r:NaN;}catch(x){return NaN;}
+  }
+  function show(ref){
+    const inp=inputs[ref];if(!inp)return;const raw=data[ref]??'';
+    if(document.activeElement===inp){inp.value=raw;return;}
+    if(String(raw).startsWith('=')){const v=evalF(raw,new Set([ref]));inp.value=isNaN(v)?'#ERR':(Math.round(v*100)/100).toString();inp.parentNode.className='num';}
+    else{inp.value=raw;inp.parentNode.className=raw!==''&&!isNaN(raw)?'num':'';}
+  }
+  const refreshAll=()=>Object.keys(inputs).forEach(show);
+  const tbl=h('table',{className:'ss'});
+  const hr=h('tr',{},h('th',{className:'rh'},''));COLS.forEach(c=>hr.append(h('th',{},c)));tbl.append(hr);
+  for(let r=1;r<=ROWS;r++){const tr=h('tr',{},h('th',{className:'rh'},r));
+    COLS.forEach(c=>{const ref=c+r;const inp=h('input',{type:'text'});inputs[ref]=inp;
+      inp.onfocus=()=>{sel=ref;cellLbl.textContent=ref;inp.value=data[ref]??'';fbar.value=data[ref]??'';};
+      inp.oninput=()=>{fbar.value=inp.value;};
+      inp.onblur=()=>{commit(ref,inp.value);};
+      inp.onkeydown=e=>{const ci=COLS.indexOf(c);let nx=null;
+        if(e.key==='Enter'||e.key==='ArrowDown')nx=c+Math.min(ROWS,r+1);else if(e.key==='ArrowUp')nx=c+Math.max(1,r-1);
+        else if(e.key==='Tab'){e.preventDefault();nx=COLS[Math.min(COLS.length-1,ci+1)]+r;}
+        if(nx){e.preventDefault();inputs[nx].focus();}};
+      tr.append(h('td',{},inp));});
+    tbl.append(tr);}
+  function commit(ref,v){const old=data[ref];if(v==='')delete data[ref];else data[ref]=v;
+    if(String(v).startsWith('=')&&old!==v){S.stats.formula++;save();checkAch();}
+    refreshAll();}
+  fbar.onkeydown=e=>{if(e.key==='Enter'){commit(sel,fbar.value);inputs[sel].focus();}};
+  function template(){
+    const es=L()==='es';
+    data={A1:es?'Presupuesto de mayordomía':'Stewardship budget',A3:es?'Concepto':'Item',B3:es?'Monto':'Amount',
+      A4:es?'Ingresos del mes':'Monthly income',B4:'1000',A5:es?'Diezmo (10%)':'Tithe (10%)',B5:'=B4*10%',A6:es?'Ofrenda':'Offering',B6:'50',
+      A7:es?'Ahorro':'Savings',B7:'=B4*0.15',A8:es?'Hogar y comida':'Home & food',B8:'500',A10:es?'Total asignado':'Total assigned',B10:'=SUM(B5:B8)',
+      A11:es?'Disponible':'Available',B11:'=B4-B10',A13:es?'Promedio de gastos':'Average spending',B13:'=PROMEDIO(B5:B8)'};
+    refreshAll();
+  }
+  function doSave(e){const nm=tname.value.trim()||t('untitled');let s=S.sheets.find(x=>x.id===sid);const first=!s;if(!s){s={id:'s'+Date.now()};S.sheets.push(s);sid=s.id;}
+    s.title=nm;s.data={...data};s.at=Date.now();save();beep('ok');if(first)gain(15,e);fillOpen();}
+  const openSel=h('select',{on:{change:()=>{const s=S.sheets.find(x=>x.id===openSel.value);if(s)loadS(s);openSel.value='';}}});
+  function fillOpen(){openSel.innerHTML='';openSel.append(h('option',{value:''},t('openSaved')),...S.sheets.map(s=>h('option',{value:s.id},s.title)));}
+  function loadS(s){sid=s.id;tname.value=s.title;data={...s.data};refreshAll();}
+  function csv(){let out='';for(let r=1;r<=ROWS;r++){const row=COLS.map(c=>{const raw=data[c+r]??'';let v=String(raw).startsWith('=')?evalF(raw,new Set()):raw;return '"'+String(v).replace(/"/g,'""')+'"';});if(row.some(x=>x!=='""'))out+=row.join(',')+'\n';}dl((tname.value||'hoja')+'.csv','﻿'+out,'text/csv');}
+  body.style.display='flex';body.style.flexDirection='column';
+  body.append(h('div',{className:'toolbar'},
+      h('button',{className:'btn sm',on:{click:()=>{data={};sid=null;tname.value='';refreshAll();}}},'📄 ',h('span',{'data-i':'newDoc'})),
+      h('button',{className:'btn sm',on:{click:doSave}},'💾 ',h('span',{'data-i':'save'})),openSel,tname,
+      h('button',{className:'btn sm',on:{click:csv}},'⬇ ',h('span',{'data-i':'exportCsv'})),
+      h('button',{className:'btn sm',on:{click:template}},'🪙 ',h('span',{'data-i':'template'}))),
+    h('div',{className:'toolbar'},cellLbl,h('span',{},'ƒx'),fbar),
+    h('div',{style:'flex:1;overflow:auto;background:#fffdf6'},tbl),
+    h('div',{className:'status'},'=SUM(A1:A5) · =PROMEDIO(B1:B4) · =MIN · =MAX · =CONTAR · =A1*B2+10 · =B4*10%'));
+  fillOpen(); w.onLang=fillOpen;
+  if(arg){const s=S.sheets.find(x=>x.id===arg);if(s)loadS(s);} else template();
+ }});
+
+/* =====================================================================
+   APP: PRESENTACIONES
+   ===================================================================== */
+const SL_THEMES=['th-perg','th-vino','th-oliva','th-noche','th-atard'];
+function slideEl(s,edit){
+  const el=h('div',{className:'slide '+(s.theme||'th-perg')});
+  const st=h('div',{className:'st',contentEditable:!!edit},s.title||''), sb=h('div',{className:'sb',contentEditable:!!edit},s.body||'');
+  el.append(st,sb);if(s.icon)el.append(h('div',{className:'sic'},s.icon));
+  return {el,st,sb};
+}
+function presentDeck(slides,startAt=0){
+  let i=startAt;const P=h('div',{id:'presenter'});const hint=h('div',{className:'hint'},t('exitHint'));
+  const draw=()=>{P.innerHTML='';P.append(slideEl(slides[i]).el,hint);hint.textContent=(i+1)+' / '+slides.length+' · '+t('exitHint');};
+  const key=e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){i=Math.min(slides.length-1,i+1);draw();}else if(e.key==='ArrowLeft'||e.key==='PageUp'){i=Math.max(0,i-1);draw();}else if(e.key==='Escape')end();};
+  const end=()=>{document.removeEventListener('keydown',key);P.remove();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});};
+  P.onclick=e=>{if(e.clientX<innerWidth/3){i=Math.max(0,i-1);}else{if(i===slides.length-1)return end();i++;}draw();};
+  document.addEventListener('keydown',key);document.body.append(P);draw();
+  try{P.requestFullscreen&&P.requestFullscreen().catch(()=>{});}catch(e){}
+}
+regApp('slides',{ic:'🎞️',name:'slides',w:960,h:600,
+ open(body,w,arg){
+  let deck={id:null,title:'',slides:[]},cur=0;
+  const thumbs=h('div',{className:'thumbs'}),stage=h('div',{className:'stage'});
+  const dname=h('input',{type:'text',style:'width:150px','data-ph':'docTitle'});
+  const themeSel=h('select',{on:{change:()=>{deck.slides[cur].theme=themeSel.value;draw();}}},...SL_THEMES.map((c,i)=>h('option',{value:c},['Pergamino','Vino','Oliva','Noche','Atardecer'][i])));
+  const catSel=h('select',{on:{change:()=>{if(catSel.value)genCat(catSel.value);catSel.value='';}}});
+  const openSel=h('select',{on:{change:()=>{const d=S.decks.find(x=>x.id===openSel.value);if(d){deck=JSON.parse(JSON.stringify(d));dname.value=d.title;cur=0;draw();}openSel.value='';}}});
+  function fillSels(){catSel.innerHTML='';catSel.append(h('option',{value:''},t('genCat')),...Object.keys(CATS).map(c=>h('option',{value:c},tl(CATS[c]))));
+    openSel.innerHTML='';openSel.append(h('option',{value:''},t('openSaved')),...S.decks.map(d=>h('option',{value:d.id},d.title)));}
+  function sync(){} // el contenido se sincroniza en cada input
+  function draw(){
+    thumbs.innerHTML='';
+    deck.slides.forEach((s,i)=>{const th=h('div',{className:'th '+(s.theme||'th-perg')+(i===cur?' on':''),on:{click:()=>{cur=i;draw();}}},h('b',{},s.title||'…'),h('div',{},(s.body||'').slice(0,80)),h('span',{},i+1));thumbs.append(th);});
+    stage.innerHTML='';const s=deck.slides[cur];if(!s)return;
+    const {el,st,sb}=slideEl(s,true);st.dataset.ph=t('slideTitle');
+    st.oninput=()=>{s.title=st.innerText;thumbs.children[cur].querySelector('b').textContent=s.title||'…';};
+    sb.oninput=()=>{s.body=sb.innerText;};
+    if(!s.title&&!s.body){st.textContent='';sb.textContent='';sb.setAttribute('placeholder',t('slideBody'));}
+    stage.append(el);themeSel.value=s.theme||'th-perg';
+  }
+  function addSlide(o={}){deck.slides.splice(cur+1,0,Object.assign({title:'',body:'',theme:deck.slides[cur]?deck.slides[cur].theme:'th-perg'},o));cur=Math.min(deck.slides.length-1,cur+1);draw();}
+  function genCat(c){
+    const bs=BELIEFS.filter(b=>b.cat===c);
+    deck={id:null,title:tl(CATS[c]),slides:[{title:tl(CATS[c]),body:(L()==='es'?'Creencias ':'Beliefs ')+CATS[c].range.join('–')+'\nEthan · '+new Date().toLocaleDateString(),theme:'th-vino',icon:'☀'},
+      ...bs.map((b,i)=>({title:b.n+'. '+tl(b.t),body:tl(b.s)+'\n\n'+t('keyVerse')+': '+refLang(b.kv,L()),theme:SL_THEMES[(i%4)],icon:b.icon}))]};
+    dname.value=deck.title;cur=0;draw();beep('ok');
+  }
+  function doSave(e){deck.title=dname.value.trim()||t('untitled');let d=S.decks.find(x=>x.id===deck.id);const first=!d;if(!d){deck.id='p'+Date.now();d={};S.decks.push(d);}
+    Object.assign(d,JSON.parse(JSON.stringify(deck)));save();fillSels();beep('ok');if(first)gain(15,e);}
+  function exportHtml(){
+    const css=[...document.styleSheets[0].cssRules].filter(r=>/\.slide|\.th-|\.st|\.sb|\.sic/.test(r.selectorText||'')).map(r=>r.cssText).join('\n');
+    const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(dname.value||'Presentación')}</title><style>body{margin:0;background:#222;font-family:Georgia,serif}${css}.slide{margin:20px auto;max-width:960px}</style></head><body>${deck.slides.map(s=>slideEl(s).el.outerHTML).join('')}</body></html>`;
+    dl((dname.value||'presentacion')+'.html',html,'text/html');
+  }
+  body.append(h('div',{className:'toolbar'},
+    h('button',{className:'btn sm',on:{click:()=>{deck={id:null,title:'',slides:[{title:'',body:'',theme:'th-perg'}]};dname.value='';cur=0;draw();}}},'📄 ',h('span',{'data-i':'newDoc'})),
+    h('button',{className:'btn sm',on:{click:doSave}},'💾 ',h('span',{'data-i':'save'})),openSel,dname,h('span',{className:'sep'}),
+    h('button',{className:'btn sm',on:{click:()=>addSlide()}},h('span',{'data-i':'addSlide'})),
+    h('button',{className:'btn sm',on:{click:()=>{if(deck.slides.length>1){deck.slides.splice(cur,1);cur=Math.max(0,cur-1);draw();}}}},'🗑 ',h('span',{'data-i':'delSlide'})),
+    h('button',{className:'btn sm',title:'↑',on:{click:()=>{if(cur>0){[deck.slides[cur-1],deck.slides[cur]]=[deck.slides[cur],deck.slides[cur-1]];cur--;draw();}}}},'▲'),
+    h('button',{className:'btn sm',title:'↓',on:{click:()=>{if(cur<deck.slides.length-1){[deck.slides[cur+1],deck.slides[cur]]=[deck.slides[cur],deck.slides[cur+1]];cur++;draw();}}}},'▼'),
+    themeSel,catSel,
+    h('button',{className:'btn sm',on:{click:exportHtml}},'⬇ HTML'),
+    h('button',{className:'btn sm prim',on:{click:()=>{presentDeck(deck.slides,cur);if(deck.slides.length>=3){S.stats.presented++;save();checkAch();}}}},h('span',{'data-i':'present'}))),
+   h('div',{className:'pres'},thumbs,stage));
+  fillSels();w.onLang=fillSels;
+  if(arg){const d=S.decks.find(x=>x.id===arg);if(d){deck=JSON.parse(JSON.stringify(d));dname.value=d.title;}}
+  else genCat('god');
+  draw();
+ }});
+
+/* =====================================================================
+   APP: CALCULADORA
+   ===================================================================== */
+regApp('calc',{ic:'🧮',name:'calc',w:280,h:390,single:true,
+ open(body){
+  let expr='';const scr=h('div',{className:'sunken',style:'margin:10px;padding:10px;text-align:right;font-family:"Courier New",monospace;font-size:26px;min-height:54px;overflow:hidden;background:#d9e0b8'},'0');
+  const grid=h('div',{style:'display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 10px 10px'});
+  const keys=['C','(',')','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','%','='];
+  const press=k=>{beep('click');
+    if(k==='C')expr='';else if(k==='='){try{const e=expr.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/%/g,'/100');if(!/^[0-9+\-*/().]*$/.test(e))throw 0;const r=Function('return ('+e+')')();expr=String(Math.round(r*1e10)/1e10);}catch(x){expr='';scr.textContent='Error';return;}}
+    else expr+=k; scr.textContent=expr||'0';};
+  keys.forEach(k=>grid.append(h('button',{className:'btn'+(k==='='?' prim':''),style:'height:46px;font-size:18px',on:{click:()=>press(k)}},k)));
+  body.append(scr,grid);
+ }});
+/* =====================================================================
+   APP: DIBUJO
+   ===================================================================== */
+regApp('paint',{ic:'🎨',name:'paint',w:940,h:640,
+ open(body,w){
+  const CW=900,CH=560;
+  const cv=h('canvas',{width:CW,height:CH}),x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,CW,CH);x.lineCap='round';x.lineJoin='round';
+  let tool='brush',color='#7b2d26',size=6,stampCh='✝️',undo=[];
+  const COLORS=['#000000','#3b2a1a','#7b2d26','#a0302a','#a4501f','#c46a2b','#c99a2e','#e8c75a','#5b6b3a','#7d8a4c','#3f5f63','#4c7a9a','#1b2a33','#6a4a6b','#b98aa0','#ffffff','#f3e7c9','#8c7250'];
+  const pushU=()=>{undo.push(x.getImageData(0,0,CW,CH));if(undo.length>25)undo.shift();};
+  const pal=h('div',{className:'pal'});
+  const drawPal=()=>{pal.innerHTML='';COLORS.forEach(c=>pal.append(h('i',{className:c===color?'on':'',style:'background:'+c,on:{click:()=>{color=c;cc.value=c;drawPal();}}})));};
+  const cc=h('input',{type:'color',value:color,on:{input:()=>{color=cc.value;drawPal();}}});
+  const sz=h('input',{type:'range',min:1,max:60,value:size,on:{input:()=>size=+sz.value}});
+  const stampSel=h('select',{on:{change:()=>{stampCh=stampSel.value;setTool('stamp');}}},...['✝️','🕊️','🌈','⭐','☀️','🍞','💧','📖','🌍','🐑','🦁','🌳','🌸','⛪','❤️','👑'].map(s=>h('option',{value:s},s)));
+  const TOOLS=[['pencil','✏️'],['brush','🖌️'],['eraser','🧽'],['line','📏'],['rect','▭'],['circle','◯'],['fill','🪣'],['stamp','🔖']];
+  const toolsBox=h('div',{className:'tools'});
+  function setTool(tk){tool=tk;$$('.btn',toolsBox).forEach(b=>b.classList.toggle('on',b.dataset.t===tk));}
+  TOOLS.forEach(([k,ic])=>toolsBox.append(h('button',{className:'btn','data-t':k,'data-ti':k==='line'?'lineT':k,on:{click:()=>setTool(k)}},ic)));
+  toolsBox.append(h('button',{className:'btn','data-ti':'undo',on:{click:()=>{if(undo.length)x.putImageData(undo.pop(),0,0);}}},'↶'),
+    h('button',{className:'btn','data-ti':'clear',on:{click:()=>{pushU();x.fillStyle='#fff';x.fillRect(0,0,CW,CH);}}},'🗑'));
+  setTool('brush');
+  function pos(e){const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*CW/r.width,(e.clientY-r.top)*CH/r.height];}
+  let down=false,sx=0,sy=0,snap=null,lx=0,ly=0;
+  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const [px,py]=pos(e);pushU();down=true;sx=lx=px;sy=ly=py;
+    if(tool==='fill'){flood(Math.floor(px),Math.floor(py),color);down=false;return;}
+    if(tool==='stamp'){x.font=(size*5+20)+'px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(stampCh,px,py);down=false;return;}
+    snap=x.getImageData(0,0,CW,CH);
+    if(['pencil','brush','eraser'].includes(tool)){x.beginPath();x.arc(px,py,(tool==='pencil'?1.5:size)/2,0,Math.PI*2);x.fillStyle=tool==='eraser'?'#fff':color;x.fill();}
+  });
+  cv.addEventListener('pointermove',e=>{if(!down)return;const [px,py]=pos(e);
+    if(['pencil','brush','eraser'].includes(tool)){x.strokeStyle=tool==='eraser'?'#fff':color;x.lineWidth=tool==='pencil'?1.5:tool==='eraser'?size*2:size;x.beginPath();x.moveTo(lx,ly);x.lineTo(px,py);x.stroke();lx=px;ly=py;}
+    else{x.putImageData(snap,0,0);x.strokeStyle=color;x.lineWidth=size;x.beginPath();
+      if(tool==='line'){x.moveTo(sx,sy);x.lineTo(px,py);}
+      else if(tool==='rect'){x.rect(sx,sy,px-sx,py-sy);}
+      else if(tool==='circle'){x.ellipse((sx+px)/2,(sy+py)/2,Math.abs(px-sx)/2,Math.abs(py-sy)/2,0,0,Math.PI*2);}
+      x.stroke();}
+  });
+  cv.addEventListener('pointerup',()=>{down=false;});
+  function flood(px,py,hex){
+    const img=x.getImageData(0,0,CW,CH),d=img.data,i0=(py*CW+px)*4,tr=d[i0],tg=d[i0+1],tb=d[i0+2];
+    const nr=parseInt(hex.slice(1,3),16),ng=parseInt(hex.slice(3,5),16),nb=parseInt(hex.slice(5,7),16);
+    if(Math.abs(tr-nr)<8&&Math.abs(tg-ng)<8&&Math.abs(tb-nb)<8)return;
+    const match=i=>Math.abs(d[i]-tr)<40&&Math.abs(d[i+1]-tg)<40&&Math.abs(d[i+2]-tb)<40;
+    const st=[[px,py]];
+    while(st.length){let [cx,cy]=st.pop();let i=(cy*CW+cx)*4;while(cx>=0&&match(i)){cx--;i-=4;}cx++;i+=4;let up=false,dn=false;
+      while(cx<CW&&match(i)){d[i]=nr;d[i+1]=ng;d[i+2]=nb;d[i+3]=255;
+        if(cy>0){const u=i-CW*4;if(match(u)){if(!up){st.push([cx,cy-1]);up=true;}}else up=false;}
+        if(cy<CH-1){const dd=i+CW*4;if(match(dd)){if(!dn){st.push([cx,cy+1]);dn=true;}}else dn=false;}
+        cx++;i+=4;}}
+    x.putImageData(img,0,0);
+  }
+  // páginas para colorear
+  function coloring(k){pushU();x.fillStyle='#fff';x.fillRect(0,0,CW,CH);x.strokeStyle='#000';x.lineWidth=4;
+    if(k==='rainbow'){for(let r=380;r>=180;r-=40){x.beginPath();x.arc(450,500,r,Math.PI,0);x.stroke();}x.beginPath();x.moveTo(0,500);x.lineTo(900,500);x.stroke();
+      [[130,110],[760,120]].forEach(([cx,cy])=>{x.beginPath();x.arc(cx,cy,40,0,7);x.arc(cx+45,cy+10,35,0,7);x.arc(cx-40,cy+15,30,0,7);x.stroke();});
+      x.beginPath();x.moveTo(380,470);x.quadraticCurveTo(450,380,520,470);x.closePath();x.stroke();}
+    else if(k==='ark'){x.beginPath();x.moveTo(150,330);x.lineTo(750,330);x.lineTo(670,450);x.lineTo(230,450);x.closePath();x.stroke();x.strokeRect(300,230,300,100);
+      x.beginPath();x.moveTo(280,230);x.lineTo(450,150);x.lineTo(620,230);x.closePath();x.stroke();x.strokeRect(430,270,40,60);
+      for(let i=0;i<9;i++){x.beginPath();x.arc(i*110,500,55,Math.PI,0);x.stroke();}x.beginPath();x.arc(780,90,45,0,7);x.stroke();}
+    else if(k==='dove'){x.beginPath();x.ellipse(450,300,170,80,-.2,0,7);x.stroke();x.beginPath();x.arc(600,230,45,0,7);x.stroke();
+      x.beginPath();x.moveTo(640,225);x.lineTo(690,240);x.lineTo(640,250);x.stroke();x.beginPath();x.moveTo(400,260);x.quadraticCurveTo(330,80,520,110);x.quadraticCurveTo(470,200,480,270);x.stroke();
+      x.beginPath();x.moveTo(290,330);x.lineTo(170,300);x.lineTo(200,360);x.lineTo(170,410);x.lineTo(300,360);x.stroke();
+      x.beginPath();x.moveTo(690,240);x.quadraticCurveTo(740,200,760,240);x.stroke();x.beginPath();x.arc(605,222,6,0,7);x.fill();}
+    else if(k==='earth'){x.beginPath();x.arc(450,290,210,0,7);x.stroke();x.beginPath();x.moveTo(320,170);x.bezierCurveTo(380,140,420,210,380,260);x.bezierCurveTo(340,320,300,260,320,170);x.stroke();
+      x.beginPath();x.moveTo(470,260);x.bezierCurveTo(560,200,620,300,560,380);x.bezierCurveTo(500,450,440,360,470,260);x.stroke();
+      for(let i=0;i<12;i++){const a=i*Math.PI/6;x.beginPath();x.moveTo(450+Math.cos(a)*240,290+Math.sin(a)*240);x.lineTo(450+Math.cos(a)*275,290+Math.sin(a)*275);x.stroke();}}
+    setTool('fill');
+  }
+  const colSel=h('select',{on:{change:()=>{if(colSel.value)coloring(colSel.value);colSel.value='';}}});
+  const fillCol=()=>{const es=L()==='es';colSel.innerHTML='';colSel.append(h('option',{value:''},t('coloring')),h('option',{value:'rainbow'},es?'🌈 Arcoíris de la promesa':'🌈 Rainbow of promise'),h('option',{value:'ark'},es?'🚢 Arca de Noé':'🚢 Noah\'s ark'),h('option',{value:'dove'},es?'🕊️ Paloma':'🕊️ Dove'),h('option',{value:'earth'},es?'🌍 La creación':'🌍 Creation'));};
+  fillCol(); w.onLang=fillCol;
+  const tb=h('div',{className:'toolbar'},pal,cc,h('span',{className:'sep'}),h('span',{'data-i':'size'}),sz,h('span',{'data-i':'stamp'}),stampSel,colSel,
+    h('button',{className:'btn sm',on:{click:e=>{try{const d=cv.toDataURL('image/jpeg',.7);S.draws.unshift({id:'g'+Date.now(),img:d,at:Date.now()});S.draws=S.draws.slice(0,6);save();beep('ok');gain(15,e);}catch(er){}}}},'💾 ',h('span',{'data-i':'save'})),
+    h('button',{className:'btn sm',on:{click:()=>cv.toBlob(b=>dl('dibujo.png',b))}},'⬇ ',h('span',{'data-i':'download'})));
+  drawPal();
+  body.style.display='flex';body.style.flexDirection='column';
+  const fit=()=>{const avail=wrap.clientWidth-30;cv.style.width=Math.max(300,Math.min(CW,avail))+'px';};
+  const wrap=h('div',{className:'canvasWrap'},cv);
+  body.append(tb,h('div',{className:'paint',style:'flex:1;min-height:0'},toolsBox,wrap));
+  w.onResize=fit;setTimeout(fit,30);
+  w.loadImg=src=>{const im=new Image();im.onload=()=>{pushU();x.drawImage(im,0,0,CW,CH);};im.src=src;};
+ }});
+
+/* =====================================================================
+   GENERADOR DE PREGUNTAS (bilingüe, basado en las creencias)
+   ===================================================================== */
+function makeQ(diff){
+  const r=Math.random(),b=pick(BELIEFS),others=n=>shuffle(BELIEFS.filter(x=>x.n!==b.n)).slice(0,n);
+  const facts=FACTS.filter(f=>f.d===diff);
+  if(facts.length&&r<.3){const f=pick(facts);const opts=f.a.map(tl);return {q:tl(f.q),opts:shuffle(opts),a:opts[0]};}
+  if(diff===1){
+    if(Math.random()<.5){const o=[b,...others(3)];return {q:t('whichNumber',{t:tl(b.t)}),opts:shuffle(o.map(x=>String(x.n))),a:String(b.n)};}
+    const o=[b,...others(3)];return {q:t('whichIsN',{n:b.n}),opts:shuffle(o.map(x=>tl(x.t))),a:tl(b.t)};
+  }
+  if(diff===2){
+    if(Math.random()<.7){const txt=tl(b.s).split('. ')[0]+'.';let hidden=txt;[b.t.es,b.t.en].forEach(()=>{});
+      return {q:t('whichDesc')+'\n«'+hidden+'»',opts:shuffle([b,...others(3)].map(x=>tl(x.t))),a:tl(b.t)};}
+    const cats=Object.keys(CATS);return {q:t('whichCat',{t:tl(b.t)}),opts:shuffle([b.cat,...shuffle(cats.filter(c=>c!==b.cat)).slice(0,3)].map(c=>tl(CATS[c]))),a:tl(CATS[b.cat])};
+  }
+  const refs=b.refs.split(';').map(s=>s.trim()).filter(s=>/^[1-3]?\s?[A-Z]/.test(s));
+  const ref=pick(refs.filter(rf=>!BELIEFS.some(x=>x.n!==b.n&&x.refs.split(';').map(s=>s.trim()).includes(rf)))||refs)||b.kv;
+  return {q:t('whichRefQ',{r:refLang(ref,L())}),opts:shuffle([b,...others(3)].map(x=>tl(x.t))),a:tl(b.t)};
+}
+
+/* =====================================================================
+   JUEGO: MEMORIA
+   ===================================================================== */
+regApp('memory',{ic:'🧠',name:'memory',w:820,h:640,
+ open(body,w){
+  let level='easy',first=null,lock=false,moves=0,found=0,pairs=6,t0=0,tick=null;
+  const info=h('div',{style:'display:flex;gap:16px;align-items:center'});
+  const grid=h('div',{className:'mem'});
+  const lvlBtns=['easy','medium','hard'].map(k=>h('button',{className:'btn sm','data-k':k,on:{click:()=>{level=k;start();}}},h('span',{'data-i':k})));
+  body.append(h('div',{className:'toolbar'},...lvlBtns,h('span',{className:'sep'}),h('button',{className:'btn sm prim',on:{click:()=>start()}},'🔄 ',h('span',{'data-i':'newGame'})),info),grid);
+  function upInfo(){const s=t0?Math.floor((Date.now()-t0)/1000):0;info.innerHTML='';info.append(t('moves')+': '+moves+' · '+t('time')+': '+s+'s · ✔ '+found+'/'+pairs);}
+  function start(){
+    clearInterval(tick);first=null;lock=false;moves=0;found=0;t0=0;
+    pairs={easy:6,medium:8,hard:12}[level];lvlBtns.forEach(b=>b.classList.toggle('on',b.dataset.k===level));
+    const chosen=shuffle(BELIEFS).slice(0,pairs);
+    const cards=shuffle(chosen.flatMap(b=>[{k:b.n,face:h('div',{className:'b'},h('div',{className:'e'},b.icon),h('b',{},'#'+b.n))},{k:b.n,face:h('div',{className:'b'},h('div',{style:'font-size:1.05em'},tl(b.t)))}]));
+    grid.innerHTML='';grid.style.gridTemplateColumns=`repeat(${level==='hard'?6:4},auto)`;
+    cards.forEach(c=>{const el=h('div',{className:'mcard'},h('div',{className:'in'},h('div',{className:'f'},'☀'),c.face));el.onclick=()=>flip(el,c);grid.append(el);});
+    upInfo();
+  }
+  function flip(el,c){
+    if(lock||el.classList.contains('flip')||el.classList.contains('ok'))return;
+    if(!t0){t0=Date.now();tick=setInterval(upInfo,1000);}
+    beep('flip');el.classList.add('flip');
+    if(!first){first={el,c};return;}
+    moves++;const a=first;first=null;
+    if(a.c.k===c.k){a.el.classList.add('ok');el.classList.add('ok');found++;beep('ok');
+      if(found===pairs){clearInterval(tick);const xp={easy:30,medium:50,hard:80}[level];S.stats.mem++;S.stats.games++;if(level==='hard')S.stats.memHard++;save();
+        const stars=moves<=pairs+2?3:moves<=pairs*1.6?2:1;
+        setTimeout(()=>{beep('win');confetti();gain(xp+stars*5);winBox(grid,'⭐'.repeat(stars)+' '+t('youWin'),t('moves')+': '+moves,start);},500);}}
+    else{lock=true;setTimeout(()=>{a.el.classList.remove('flip');el.classList.remove('flip');lock=false;},850);}
+    upInfo();
+  }
+  w.onClose=()=>clearInterval(tick); w.onLang=start; start();
+ }});
+function winBox(container,title,sub,again){
+  const box=h('div',{className:'bevel',style:'position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);padding:20px;text-align:center;z-index:10;min-width:240px'},
+    h('div',{style:'font-size:40px'},'🏆'),h('h2',{},title),h('div',{},sub),h('button',{className:'btn prim',style:'margin-top:10px',on:{click:()=>{box.remove();again();}}},t('playAgain')));
+  container.parentNode.append(box);
+}
+
+/* =====================================================================
+   JUEGO: AHORCADO
+   ===================================================================== */
+regApp('hangman',{ic:'🔤',name:'hangman',w:760,h:600,
+ open(body,w){
+  let word='',hint='',ic='',used=new Set(),miss=0,over=false;
+  const MAX=6;
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 200 220');svg.style.cssText='width:200px;height:220px;background:#fffaf0;border:2px solid var(--sh)';
+  const wordEl=h('div',{className:'hword'}),hintEl=h('div',{className:'card sunken',style:'max-width:520px'}),kb=h('div',{className:'kb'}),livesEl=h('div',{});
+  body.append(h('div',{className:'toolbar'},h('button',{className:'btn sm prim',on:{click:start}},'🔄 ',h('span',{'data-i':'newGame'})),livesEl),
+    h('div',{className:'hang'},svg,h('div',{style:'flex:1;min-width:280px;display:flex;flex-direction:column;align-items:center;gap:10px'},hintEl,wordEl,kb)));
+  const BODY=['M130 40 m-14 14 a14 14 0 1 0 28 0 a14 14 0 1 0 -28 0','M130 68 V130','M130 85 L105 110','M130 85 L155 110','M130 130 L110 170','M130 130 L150 170'];
+  const mk=(d,c,wd)=>{const p=document.createElementNS(svg.namespaceURI,'path');p.setAttribute('d',d);p.setAttribute('stroke',c);p.setAttribute('stroke-width',wd);p.setAttribute('fill','none');p.setAttribute('stroke-linecap','round');svg.append(p);};
+  function drawSvg(){svg.innerHTML='';mk('M20 210 H180 M50 210 V20 H130 V40 M50 50 L80 20','#6b5235',5);
+    for(let i=0;i<Math.min(miss,BODY.length);i++)mk(BODY[i],'#7b2d26',4);
+    const fl=document.createElementNS(svg.namespaceURI,'text');fl.setAttribute('x','160');fl.setAttribute('y','200');fl.setAttribute('font-size','26');fl.textContent=miss>=MAX?'💨':'🕯️';svg.append(fl);}
+  const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
+  function start(){
+    over=false;used=new Set();miss=0;
+    const pool=[...BELIEFS.map(b=>({w:b.w[L()],h:tl(b.t),s:tl(b.s),ic:b.icon,n:b.n})),...EXTRA_WORDS[L()].map(([wd,i])=>({w:wd,h:null,ic:i}))];
+    const it=pick(pool);word=norm(it.w);ic=it.ic;
+    hint=it.h?`${it.ic} ${t('hint')}: ${L()==='es'?'Creencia':'Belief'} #${it.n} — ${it.s.split('. ')[0].replace(new RegExp(it.w.split(' ')[0],'ig'),'____')}.`:`${it.ic} ${t('hint')}: ${L()==='es'?'Palabra de fe':'A word of faith'} (${word.replace(/ /g,'').length} ${L()==='es'?'letras':'letters'})`;
+    hintEl.textContent=hint;drawKb();draw();
+  }
+  function drawKb(){kb.innerHTML='';const letters=(L()==='es'?'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ':'ABCDEFGHIJKLMNOPQRSTUVWXYZ').split('');
+    letters.forEach(l=>kb.append(h('button',{className:'btn','data-l':l,disabled:used.has(l)||over,on:{click:()=>guess(l)}},l)));}
+  function draw(){wordEl.textContent=word.split('').map(c=>c===' '?'  ':(used.has(c)||over?c:'_')).join(' ');
+    livesEl.textContent=t('lives')+': '+'❤️'.repeat(Math.max(0,MAX-miss))+'🤍'.repeat(Math.min(MAX,miss));drawSvg();}
+  function guess(l){if(over||used.has(l))return;used.add(l);
+    if(word.includes(l))beep('ok');else{miss++;beep('bad');}
+    const b=kb.querySelector(`[data-l="${l}"]`);if(b){b.disabled=true;b.style.background=word.includes(l)?'#a9c27a':'#d99a8a';}
+    const won=word.split('').every(c=>c===' '||used.has(c));
+    if(won){over=true;S.stats.hang++;S.stats.games++;save();beep('win');confetti();gain(25+Math.max(0,MAX-miss)*3);draw();drawKb();winBox(kb,ic+' '+t('youWin'),word,start);}
+    else if(miss>=MAX){over=true;draw();drawKb();winBox(kb,'😢',t('youLose')+' '+word,start);}
+    else draw();}
+  const key=e=>{if(!w.el.classList.contains('active'))return;const k=norm(e.key);if(/^[A-ZÑ]$/.test(e.key.toUpperCase())&&e.key.length===1)guess(e.key.toUpperCase()==='Ñ'?'Ñ':k);};
+  document.addEventListener('keydown',key);w.onClose=()=>document.removeEventListener('keydown',key);
+  w.onLang=start;start();
+ }});
+
+/* =====================================================================
+   JUEGO: ¿QUIÉN QUIERE SER MILLONARIO?
+   ===================================================================== */
+const PRIZES=[100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,250000,500000,1000000];
+const money=n=>'$'+n.toLocaleString('en-US');
+regApp('millionaire',{ic:'💰',name:'millionaire',w:960,h:640,
+ open(body,w){
+  let lvl=0,cur=null,used={f:0,a:0,p:0},busy=false;
+  const root=h('div',{className:'mill'}),main=h('div',{className:'main'}),ladder=h('div',{className:'ladder'});
+  root.append(main,ladder);body.append(root);
+  function drawLadder(){ladder.innerHTML='';for(let i=14;i>=0;i--)ladder.append(h('div',{className:(i===lvl?'cur ':'')+(i<lvl?'pass ':'')+((i===4||i===9||i===14)?'safe':'')},h('span',{},i+1),h('span',{},money(PRIZES[i]))));}
+  function intro(){
+    lvl=0;used={f:0,a:0,p:0};drawLadder();main.innerHTML='';
+    main.append(h('div',{style:'text-align:center;margin-top:30px'},h('div',{style:'font-size:72px'},'💰'),h('h1',{style:'color:var(--mustard)'},t('millionaire')),
+      h('p',{},L()==='es'?'15 preguntas sobre las 28 creencias. Tienes 3 comodines: 50:50, el público y una llamada. Las preguntas 5 y 10 son seguras.':'15 questions about the 28 beliefs. You have 3 lifelines: 50:50, the audience and a phone call. Questions 5 and 10 are safe havens.'),
+      h('p',{},'🏆 '+t('bestScore')+': '+(S.stats.millBest?money(PRIZES[S.stats.millBest-1]):'—')),
+      h('button',{className:'btn prim',style:'font-size:1.2em;padding:10px 30px',on:{click:next}},t('startGame'))));
+  }
+  function next(){
+    busy=false;drawLadder();const diff=lvl<5?1:lvl<10?2:3;
+    let q;let tries=0;do{q=makeQ(diff);tries++;}while(new Set(q.opts).size<4&&tries<10);cur=q;
+    main.innerHTML='';const help=h('div',{className:'help'},t('q')+' '+(lvl+1)+' · '+money(PRIZES[lvl]));
+    const life=h('div',{className:'life'},
+      h('button',{className:'btn',disabled:!!used.f,title:t('fifty'),on:{click:()=>{used.f=1;const wrong=shuffle($$('.opt',main).filter(o=>o.dataset.v!==cur.a)).slice(0,2);wrong.forEach(o=>o.classList.add('gone'));beep('click');life.children[0].disabled=true;}}},'50:50'),
+      h('button',{className:'btn',disabled:!!used.a,title:t('audience'),on:{click:()=>{used.a=1;life.children[1].disabled=true;
+        const vis=$$('.opt',main).filter(o=>!o.classList.contains('gone'));let rest=100;const good=diff===3?40+Math.random()*25:55+Math.random()*30;
+        const vals=vis.map(o=>o.dataset.v===cur.a?Math.round(good):0);rest=100-vals.reduce((a,b)=>a+b,0);const others=vis.filter(o=>o.dataset.v!==cur.a);
+        others.forEach((o,i)=>{const v=i===others.length-1?rest:Math.round(Math.random()*rest);vals[vis.indexOf(o)]=v;rest-=v;});
+        help.innerHTML='';help.append(h('div',{},t('audienceSays')),h('div',{className:'poll',style:'margin:24px 0 20px'},...vis.map((o,i)=>h('div',{style:`height:${vals[i]}px`},h('em',{},vals[i]+'%'),h('span',{},o.dataset.l)))));beep('click');}}},'👥'),
+      h('button',{className:'btn',disabled:!!used.p,title:t('phone'),on:{click:()=>{used.p=1;life.children[2].disabled=true;const sure=Math.random()<(diff===3?.7:.9);
+        const vis=$$('.opt',main).filter(o=>!o.classList.contains('gone'));const say=sure?cur.a:pick(vis).dataset.v;
+        help.textContent='📞 '+t('friendSays')+' «'+say+'», '+(sure?t('sure'):t('notSure'));beep('click');}}},'📞'),
+      h('button',{className:'btn',title:t('walk'),style:'width:auto;border-radius:20px;padding:0 14px',on:{click:()=>end(lvl,true)}},'🏳 '+t('walk')));
+    const qEl=h('div',{className:'q',style:'white-space:pre-line'},cur.q);
+    const opts=h('div',{className:'opts'});
+    cur.opts.forEach((o,i)=>{const L_='ABCD'[i];const b=h('button',{className:'opt','data-v':o,'data-l':L_},h('b',{style:'color:var(--mustard)'},L_+': '),o);
+      b.onclick=()=>answer(b);opts.append(b);});
+    main.append(life,help,qEl,opts);
+  }
+  function answer(b){
+    if(busy)return;busy=true;b.classList.add('sel');beep('click');
+    setTimeout(()=>{
+      const ok=b.dataset.v===cur.a;
+      if(ok){b.classList.remove('sel');b.classList.add('good');beep('ok');lvl++;
+        if(lvl>S.stats.millBest){S.stats.millBest=lvl;save();}
+        gain(lvl===15?200:5+lvl*2);checkAch();
+        setTimeout(()=>{if(lvl>=15){end(15);}else next();},1100);}
+      else{b.classList.add('bad');$$('.opt',main).find(o=>o.dataset.v===cur.a).classList.add('good');beep('bad');setTimeout(()=>end(lvl>=10?10:lvl>=5?5:0),1600);}
+    },1200);
+  }
+  function end(k,walked){
+    S.stats.games++;save();drawLadder();main.innerHTML='';const amt=k?PRIZES[k-1]:0;
+    if(k===15){beep('win');confetti();}
+    main.append(h('div',{style:'text-align:center;margin-top:30px'},h('div',{style:'font-size:72px'},k===15?'👑':k>=5?'💵':'🙂'),
+      h('h1',{style:'color:var(--mustard)'},k===15?t('won')+' '+money(1000000)+'!':t('youTake')+': '+money(amt)),
+      h('p',{},L()==='es'?'¡Sigue estudiando las 28 creencias para llegar más lejos!':'Keep studying the 28 beliefs to go further!'),
+      h('button',{className:'btn prim',style:'font-size:1.1em;padding:8px 26px',on:{click:intro}},t('playAgain'))));
+  }
+  w.onLang=()=>{if(!cur||lvl===0)intro();};
+  intro();
+ }});
+
+/* =====================================================================
+   JUEGO: QUIZ RELÁMPAGO (60 s)
+   ===================================================================== */
+regApp('flash',{ic:'⚡',name:'flash',w:640,h:520,
+ open(body,w){
+  let score=0,streak=0,left=60,tick=null,q=null;
+  const area=h('div',{className:'pad',style:'text-align:center'});body.append(area);
+  function intro(){clearInterval(tick);area.innerHTML='';area.append(h('div',{style:'font-size:64px'},'⚡'),h('h2',{},t('flash')),
+    h('p',{},L()==='es'?'Responde todas las preguntas que puedas en 60 segundos. ¡Las rachas dan puntos extra!':'Answer as many questions as you can in 60 seconds. Streaks give bonus points!'),
+    h('p',{},t('bestScore')+': '+S.stats.flashBest),h('button',{className:'btn prim',on:{click:go}},t('startGame')));}
+  function go(){score=0;streak=0;left=60;clearInterval(tick);tick=setInterval(()=>{left--;hud();if(left<=0)finish();},1000);ask();}
+  const hudEl=h('div',{style:'display:flex;justify-content:space-between;font-size:1.1em;margin-bottom:10px'});
+  function hud(){hudEl.innerHTML='';hudEl.append(h('span',{},'⏱ '+left+'s'),h('span',{},t('score')+': '+score),h('span',{},'🔥 '+t('streak')+': '+streak));}
+  function ask(){q=makeQ(pick([1,1,2,2,3]));area.innerHTML='';hud();
+    area.append(hudEl,h('div',{className:'xpbar',style:'margin-bottom:12px'},h('i',{style:`width:${left/60*100}%`})),h('div',{className:'card sunken',style:'font-size:1.1em;white-space:pre-line'},q.q),
+      ...q.opts.map(o=>h('button',{className:'btn qopt',on:{click:e=>{const ok=o===q.a;if(ok){streak++;score+=1+(streak>=3?1:0);beep('ok');}else{streak=0;beep('bad');}
+        e.target.classList.add(ok?'good':'bad');setTimeout(()=>{if(left>0)ask();},350);}}},o)));}
+  function finish(){clearInterval(tick);if(score>S.stats.flashBest)S.stats.flashBest=score;S.stats.games++;save();gain(score*3);checkAch();
+    area.innerHTML='';area.append(h('div',{style:'font-size:64px'},'⏰'),h('h2',{},t('timeUp')),h('h1',{style:'color:var(--wine)'},t('score')+': '+score),h('button',{className:'btn prim',on:{click:go}},t('playAgain')));}
+  w.onClose=()=>clearInterval(tick);w.onLang=intro;intro();
+ }});
+/* =====================================================================
+   APP: LOGROS Y CERTIFICADOS
+   ===================================================================== */
+regApp('achievements',{ic:'🏆',name:'achievements',w:860,h:600,single:true,
+ open(body,w){
+  let tab='ach';
+  const tabs=h('div',{className:'tabs'}),pane=h('div',{className:'pad'});
+  body.append(tabs,pane);
+  function draw(){
+    tabs.innerHTML='';[['ach','achievements'],['lv','levels'],['st','stats']].forEach(([k,lab])=>tabs.append(h('button',{className:'btn'+(tab===k?' on':''),on:{click:()=>{tab=k;draw();}}},t(lab))));
+    pane.innerHTML='';const l=lvOf(S.xp);
+    pane.append(h('div',{className:'card bevel',style:'display:flex;gap:14px;align-items:center'},h('div',{style:'font-size:46px'},'🧒'),
+      h('div',{style:'flex:1'},h('h2',{style:'margin:0'},'Ethan — '+t('level')+' '+(l+1)+': '+lvTitle(l)),
+        h('div',{className:'xpbar',style:'margin:6px 0'},h('i',{style:`width:${lvProgress()*100}%`})),
+        h('small',{},S.xp+' XP'+(l<LV_XP.length-1?' / '+LV_XP[l+1]+' XP':'')+' · 🏆 '+Object.keys(S.ach).length+'/'+ACH.length+' · 📖 '+readCount()+'/28'))));
+    if(tab==='ach'){
+      const g=h('div',{className:'grid2'});
+      ACH.forEach(a=>{const got=S.ach[a.id];g.append(h('div',{className:'ach bevel'+(got?'':' lock')},h('div',{className:'ic'},a.ic),
+        h('div',{style:'flex:1'},h('b',{},tl(a.t)),h('br'),h('small',{},tl(a.d)),h('br'),
+          got?h('button',{className:'btn sm',style:'margin-top:4px',on:{click:()=>downloadCert({type:'ach',a})}},'📜 '+t('getCert')):h('small',{},'🔒 '+t('locked')+(a.xp?' · +'+a.xp+' XP':'')))));});
+      pane.append(g);
+    }else if(tab==='lv'){
+      const g=h('div',{className:'grid2'});
+      LV_XP.forEach((xp,i)=>{const got=S.xp>=xp;g.append(h('div',{className:'ach bevel'+(got?'':' lock')},h('div',{className:'ic'},i>=9?'🌟':i>=5?'⭐':'🔰'),
+        h('div',{style:'flex:1'},h('b',{},t('level')+' '+(i+1)),h('br'),h('small',{},LV_T[L()][i]+' · '+xp+' XP'),h('br'),
+          got?h('button',{className:'btn sm',style:'margin-top:4px',on:{click:()=>{if(!S.lvCerts[i]){S.lvCerts[i]=new Date().toISOString();save();}downloadCert({type:'lv',l:i});}}},'📜 '+t('getCert')):h('small',{},'🔒'))));});
+      pane.append(g);
+    }else{
+      const st=S.stats,rows=[[t('totalXp'),S.xp],[t('beliefs')+' ('+t('studied')+')',readCount()+'/28'],[t('miniQuiz'),st.quizRight],[t('dayStreak'),S.streak.n],[t('gamesWon')+' · '+t('memory'),st.mem],
+        [t('gamesWon')+' · '+t('hangman'),st.hang],[t('millionaire'),st.millBest?money(PRIZES[st.millBest-1]):'—'],[t('flash')+' · '+t('bestScore'),st.flashBest],
+        [t('fileDocs'),S.docs.length],[t('fileSheets'),S.sheets.length],[t('fileDecks'),S.decks.length],[t('fileDraw'),S.draws.length]];
+      pane.append(h('table',{className:'sunken',style:'width:100%;border-collapse:collapse'},...rows.map(([k,v])=>h('tr',{},h('td',{style:'padding:6px;border-bottom:1px dotted var(--sh)'},k),h('td',{style:'padding:6px;text-align:right;border-bottom:1px dotted var(--sh)'},h('b',{},String(v)))))));
+      const cs=h('div',{className:'card'});pane.append(h('h3',{style:'margin-top:14px'},t('progress')),cs);
+      Object.keys(CATS).forEach(c=>{const [a,b]=CATS[c].range;let n=0;for(let i=a;i<=b;i++)if(S.read[i])n++;const tot=b-a+1;
+        cs.append(h('div',{style:'margin:6px 0'},h('div',{},tl(CATS[c])+' — '+n+'/'+tot),h('div',{className:'xpbar'},h('i',{style:`width:${n/tot*100}%;background:${CATS[c].color}`}))));});
+    }
+  }
+  const re=()=>draw();document.addEventListener('achchange',re);w.onClose=()=>document.removeEventListener('achchange',re);
+  w.onLang=draw;draw();
+ }});
+
+/* =====================================================================
+   APP: MIS ARCHIVOS
+   ===================================================================== */
+regApp('files',{ic:'📁',name:'files',w:720,h:520,single:true,
+ open(body,w){
+  const pane=h('div',{className:'pad'});body.append(pane);
+  function sect(lab,ic,arr,app,key){
+    pane.append(h('h3',{},ic+' '+t(lab)));
+    if(!arr.length){pane.append(h('div',{style:'color:var(--ink2);margin-bottom:8px'},t('empty')));return;}
+    const box=h('div',{className:key==='draws'?'grid2':''});
+    arr.forEach(f=>{
+      const del=h('button',{className:'btn sm',on:{click:()=>{S[key]=S[key].filter(x=>x.id!==f.id);save();draw();}}},'🗑 '+t('del'));
+      if(key==='draws')box.append(h('div',{className:'bevel',style:'padding:6px;text-align:center'},h('img',{src:f.img,style:'width:100%;border:1px solid var(--sh)'}),
+        h('div',{style:'display:flex;gap:4px;justify-content:center;margin-top:4px'},h('button',{className:'btn sm',on:{click:()=>{const pw=openApp('paint');pw.loadImg(f.img);}}},t('open')),
+          h('button',{className:'btn sm',on:{click:()=>{fetch(f.img).then(r=>r.blob()).then(b=>dl('dibujo.jpg',b));}}},'⬇'),del)));
+      else box.append(h('div',{className:'bevel',style:'display:flex;gap:8px;align-items:center;padding:6px 10px;margin:4px 0'},h('span',{style:'font-size:22px'},ic),
+        h('span',{style:'flex:1'},f.title,h('small',{style:'color:var(--ink2)'},'  · '+new Date(f.at||Date.now()).toLocaleString())),
+        h('button',{className:'btn sm',on:{click:()=>openApp(app,f.id)}},t('open')),del));
+    });
+    pane.append(box);
+  }
+  function draw(){pane.innerHTML='';sect('fileDocs','📝',S.docs,'writer','docs');sect('fileSheets','📊',S.sheets,'sheet','sheets');sect('fileDecks','🎞️',S.decks,'slides','decks');sect('fileDraw','🎨',S.draws,'paint','draws');}
+  w.onLang=draw;draw();
+  const iv=setInterval(()=>{if(!w.el.classList.contains('active'))draw();},4000);w.onClose=()=>clearInterval(iv);
+ }});
+
+/* =====================================================================
+   APP: AJUSTES
+   ===================================================================== */
+regApp('settings',{ic:'⚙️',name:'settings',w:780,h:600,single:true,
+ open(body,w){
+  let tab='look';const tabs=h('div',{className:'tabs'}),pane=h('div',{className:'pad'});body.append(tabs,pane);
+  function draw(){
+    tabs.innerHTML='';[['look','appearance'],['lang','language'],['snd','sound'],['acc','account']].forEach(([k,lab])=>tabs.append(h('button',{className:'btn'+(tab===k?' on':''),on:{click:()=>{tab=k;draw();}}},t(lab))));
+    pane.innerHTML='';
+    if(tab==='look'){
+      pane.append(h('h3',{},'🖼️ '+t('wallpaper')));
+      const g=h('div',{className:'grid2',style:'grid-template-columns:repeat(auto-fill,minmax(130px,1fr))'});
+      Object.entries(WALLS).forEach(([k,W])=>{if(k==='color'||k==='img')return;
+        const o=h('div',{className:'wallOpt'+(S.set.wall===k?' on':''),style:`background:${W.css};background-size:${W.size&&W.size!=='cover'?W.size:'cover'}`,on:{click:()=>{setWall(k);}}},h('span',{},tl(W)));g.append(o);});
+      pane.append(g);
+      const col=h('input',{type:'color',value:S.set.color,on:{input:()=>{S.set.color=col.value;setWall('color',true);}}});
+      const file=h('input',{type:'file',accept:'image/*',style:'display:none',on:{change:()=>{const f=file.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{
+        const im=new Image();im.onload=()=>{const c=document.createElement('canvas');const sc=Math.min(1,1600/im.width);c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.set.img=c.toDataURL('image/jpeg',.75);setWall('img');};im.src=r.result;};r.readAsDataURL(f);}}});
+      pane.append(h('div',{style:'display:flex;gap:10px;align-items:center;margin:10px 0;flex-wrap:wrap'},h('label',{},t('customColor')+' ',col),h('button',{className:'btn',on:{click:()=>file.click()}},'📷 '+t('uploadImg')),file));
+      pane.append(h('h3',{style:'margin-top:16px'},'🔡 '+t('font')));
+      const fs=h('select',{on:{change:()=>{S.set.font=+fs.value;save();applyLook();unlock('typo');draw();}}},...FONTS.map((f,i)=>h('option',{value:i,selected:i===S.set.font,style:'font-family:'+f[1]},f[0])));
+      const sz=h('input',{type:'range',min:12,max:20,value:S.set.fs,on:{input:()=>{S.set.fs=+sz.value;save();applyLook();szl.textContent=sz.value+'px';}}});const szl=h('span',{},S.set.fs+'px');
+      pane.append(h('div',{style:'display:flex;gap:10px;align-items:center;flex-wrap:wrap'},fs,h('span',{},t('fontSize')),sz,szl));
+      const g2=h('div',{className:'grid2',style:'margin-top:10px'});
+      FONTS.forEach((f,i)=>g2.append(h('div',{className:'bevel',style:`padding:8px;cursor:pointer;font-family:${f[1]};${i===S.set.font?'outline:3px solid var(--wine)':''}`,on:{click:()=>{S.set.font=i;save();applyLook();unlock('typo');draw();}}},h('b',{},f[0]),h('div',{style:'font-size:.85em'},'Aa Bb Cc 1 2 3 — ☀ 28'))));
+      pane.append(g2,h('p',{className:'card sunken',style:'font-family:var(--font)'},t('preview')));
+    }else if(tab==='lang'){
+      pane.append(h('h3',{},'🌐 '+t('language')),
+        h('div',{style:'display:flex;gap:10px'},h('button',{className:'btn'+(L()==='es'?' on':''),style:'font-size:1.2em;padding:12px 24px',on:{click:()=>setLang('es')}},'🇪🇸 Español'),
+          h('button',{className:'btn'+(L()==='en'?' on':''),style:'font-size:1.2em;padding:12px 24px',on:{click:()=>setLang('en')}},'🇬🇧 English')));
+    }else if(tab==='snd'){
+      const cb=h('input',{type:'checkbox',checked:S.set.sound,on:{change:()=>{S.set.sound=cb.checked;save();updTray();beep('ok');}}});
+      pane.append(h('h3',{},'🔊 '+t('sound')),h('label',{style:'display:flex;gap:8px;align-items:center'},cb,t('soundOn')),
+        h('div',{style:'display:flex;gap:6px;margin-top:10px;flex-wrap:wrap'},...['click','ok','xp','level','ach','win'].map(s=>h('button',{className:'btn sm',on:{click:()=>beep(s)}},'♪ '+s))));
+    }else{
+      pane.append(h('h3',{},'👤 '+t('account')),h('div',{className:'card bevel',style:'display:flex;gap:12px;align-items:center'},h('div',{className:'avatar',style:'margin:0'},'🧒'),
+          h('div',{},h('b',{},'Ethan'),h('div',{},t('user')+': ethan'),h('div',{},t('level')+' '+(lvOf(S.xp)+1)+' · '+S.xp+' XP'))),
+        h('div',{style:'display:flex;gap:8px;margin-top:14px;flex-wrap:wrap'},h('button',{className:'btn',on:{click:logout}},'⏻ '+t('logout')),
+          h('button',{className:'btn prim',on:{click:()=>{if(confirm(t('resetConfirm'))){const keepSet=S.set;S=DEF();S.set=keepSet;save();[...WINS].forEach(x=>closeWin(x));renderDesktop();updTray();setTimeout(()=>unlock('welcome'),300);}}}},'⚠️ '+t('reset'))));
+    }
+  }
+  function setWall(k,noRedraw){S.set.wall=k;save();applyLook();unlock('decorator');if(!noRedraw)draw();}
+  w.onLang=draw;draw();
+ }});
+
+/* =====================================================================
+   APP: ACERCA DE
+   ===================================================================== */
+regApp('about',{ic:'☀',name:'about',w:560,h:470,single:true,
+ open(body,w){
+  const draw=()=>{body.innerHTML='';body.append(h('div',{className:'pad',style:'text-align:center'},
+    h('div',{style:'font-size:64px'},'☀'),h('h1',{style:'color:var(--wine)'},tl(OS_NAME)+' OS'),h('div',{},'v1.0 · '+(L()==='es'?'Edición vintage':'Vintage edition')),
+    h('p',{style:'text-align:left;line-height:1.5'},t('aboutTxt')),
+    h('p',{},h('a',{href:'https://www.adventist.org/beliefs/',target:'_blank',rel:'noopener'},'adventist.org/beliefs')),
+    h('p',{style:'font-size:.85em;color:var(--ink2)'},(L()==='es'?'Usuario: ethan · Aplicaciones: 14 · Logros: ':'User: ethan · Apps: 14 · Achievements: ')+ACH.length)));};
+  w.onLang=draw;draw();
+ }});
+
+/* =====================================================================
+   ARRANQUE
+   ===================================================================== */
+function boot(){
+  document.documentElement.lang=L();applyI18n();applyLook();bindShell();tickClock();setInterval(tickClock,10000);
+  const msgs=['BIOS vintage 1844 … OK','Cargando 28 creencias … OK','Preparando juegos … OK','Puliendo pergaminos … OK'];
+  let i=0;const bt=$('#bootTxt');const iv=setInterval(()=>{bt.textContent=msgs[i++%msgs.length];},330);
+  requestAnimationFrame(()=>{$('#boot .bar i').style.width='100%';});
+  setTimeout(()=>{clearInterval(iv);$('#boot').classList.add('hidden');$('#login').classList.remove('hidden');$('#lgUser').focus();},1500);
+}
+boot();
+
+</script>
+</body>
+</html>
